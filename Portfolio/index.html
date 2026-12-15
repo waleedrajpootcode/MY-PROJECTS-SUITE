@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waleed | Professional Web Designer</title>
+<link rel="shortcut icon" type="image/x-icon" href="logo4.jpg"/>
+<meta name="description" content="Portfolio of Waleed, a professional web designer creating modern, responsive, and beautiful websites for businesses.">
+<meta name="keywords" content="web designer, portfolio, responsive websites, UI design, freelance web developer">
+<meta name="author" content="Waleed">
+
+<!-- Google Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Waleed",
+  "url": "https://yourwebsite.com",
+  "sameAs": [
+    "https://www.linkedin.com/in/yourprofile",
+    "https://www.behance.net/yourprofile",
+    "https://www.dribbble.com/yourprofile"
+  ],
+  "jobTitle": "Web Designer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Freelance"
+  },
+  "image": "https://yourwebsite.com/waleed.jpg",
+  "email": "waleedrajpoot0096w@gmail.com",
+  "telephone": "+923094686025",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Pakistan"
+  },
+  "description": "Professional Web Designer creating modern, responsive, and beautiful websites for businesses."
+}
+</script>
+
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+    body { line-height:1.6; color:#333; background:#111; }
+    a { text-decoration:none; color: inherit; }
+    img { max-width:100%; display:block; }
+
+    /* Navbar */
+    nav { display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background:#222; color:#fff; position:sticky; top:0; z-index:1000; }
+    nav .logo img { height:50px; width:auto; }
+    nav ul { display:flex; list-style:none; }
+    nav ul li { margin-left:20px; }
+    nav ul li a { color:#fff; transition:0.3s; }
+    nav ul li a:hover { color:#f39c12; }
+
+    /* Hero */
+    .hero { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; padding:80px 20px; color:#fff; gap:50px; }
+    .hero img { border-radius:10px; max-width:100%; height:auto; }
+    .hero-text h1 { font-size:3rem; margin-bottom:10px; }
+    .hero-text h2 { font-size:1.5rem; margin-bottom:20px; }
+    .hero-text p { font-size:1.2rem; max-width:600px; margin-bottom:30px; }
+    .hero-text .btn { background:#f39c12; color:#fff; padding:15px 30px; border-radius:50px; font-weight:bold; display:inline-block; transition:0.3s; }
+    .hero-text .btn:hover { background:#e67e22; }
+
+    /* Sections */
+    section { padding:80px 50px; }
+    section h2 { text-align:center; font-size:2.5rem; margin-bottom:50px; position:relative; color:#fff; }
+    section h2::after { content:''; width:80px; height:4px; background:#f39c12; display:block; margin:10px auto 0; border-radius:2px; }
+
+    /* Skills */
+    .skills .skill { margin-bottom:20px; }
+    .skills .skill h3 { margin-bottom:5px; color:#fff; }
+    .skills .skill .bar { height:20px; background:#ddd; border-radius:10px; overflow:hidden; }
+    .skills .skill .bar span { display:block; height:100%; background:#f39c12; width:0%; border-radius:10px; }
+
+    /* Portfolio */
+    .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .portfolio-grid .item { position:relative; overflow:hidden; border-radius:10px; }
+    .portfolio-grid .item img { width:100%; display:block; transition:0.5s; }
+    .portfolio-grid .overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; opacity:0; transition:0.5s; padding:20px; }
+
+    /* Services */
+    .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; text-align:center; }
+    .services .service { padding:30px; border-radius:10px; background:#f7f7f7; transition:0.3s; }
+    .services .service:hover { background:#f39c12; color:#fff; }
+
+    /* Contact */
+    .contact { max-width:600px; margin:0 auto; text-align:center; color:#fff; }
+    .contact p { margin-bottom:20px; font-size:1.2rem; }
+    .contact a { display:inline-block; margin:10px; padding:10px 20px; border-radius:50px; background:#f39c12; color:#fff; font-weight:bold; transition:0.3s; }
+    .contact a:hover { background:#e67e22; }
+
+    /* Footer */
+    footer { background:#222; color:#fff; text-align:center; padding:30px 20px; }
+
+    /* WhatsApp Button */
+    .whatsapp { position:fixed; bottom:30px; right:30px; background:#25D366; color:#fff; padding:15px 20px; border-radius:50px; font-weight:bold; box-shadow:0 5px 10px rgba(0,0,0,0.3); transition:0.3s; z-index:1000; }
+    .whatsapp:hover { background:#128C7E; }
+
+    /* Animations */
+    .fade-in { opacity:0; transform:translateY(30px); animation:fadeIn 1s forwards; }
+    .fade-in.delay-1 { animation-delay:0.3s; }
+    .fade-in.delay-2 { animation-delay:0.6s; }
+    .fade-in.delay-3 { animation-delay:0.9s; }
+
+    @keyframes fadeIn { to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo"><img src="logo.jpg" alt="Waleed Logo"></div>
+    <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-image" style="flex:1; min-width:250px; text-align:center;">
+        <img src="waleed.jpg" alt="Waleed Web Designer" loading="lazy">
+    </div>
+    <div class="hero-text" style="flex:1; min-width:250px; text-align:center;">
+        <h1 class="fade-in">Hello, I'm Waleed</h1>
+        <h2 class="fade-in delay-1">Web Designer</h2>
+        <p class="fade-in delay-2">Professional Web Designer creating modern, fast, and beautiful websites for businesses.</p>
+        <a href="#contact" class="btn fade-in delay-3">Hire Me</a>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills" id="skills">
+    <h2>My Skills</h2>
+    <div class="skill">
+        <h3>HTML</h3>
+        <div class="bar"><span style="width:90%"></span></div>
+    </div>
+    <div class="skill">
+        <h3>CSS</h3>
+        <div class="bar"><span style="width:85%"></span></div>
+    </div>
+    <div class="skill">
+        <h3>JavaScript</h3>
+        <div class="bar"><span style="width:70%"></span></div>
+            </div>
+    <div class="skill">
+        <h3>WordPress Design</h3>
+        <div class="bar"><span style="width:75%"></span></div>
+    </div>
+    </div>
+    <div class="skill">
+        <h3>UI Design</h3>
+        <div class="bar"><span style="width:80%"></span></div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio" id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="portfolio-grid">
+        <!-- Project 1 -->
+        <div class="item">
+            <img src="project1.jpg" alt="Corporate Website Design" loading="lazy">
+            <div class="overlay">
+                <h3>Corporate Website Design</h3>
+                <p>Create a professional corporate website homepage mockup with header, hero section, service cards, clean colors, responsive layout, and realistic UI elements.</p>
+            </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="item">
+            <img src="project2.jpg" alt="Personal Portfolio Website" loading="lazy">
+            <div class="overlay">
+                <h3>Personal Portfolio Website</h3>
+                <p>Modern and responsive website showcasing skills, projects, and services for personal branding.</p>
+            </div>
+        </div>
+        <!-- Project 3 -->
+        <div class="item">
+            <img src="project3.jpg" alt="Landing Page Design" loading="lazy">
+            <div class="overlay">
+                <h3>Landing Page Design</h3>
+                <p>High-converting landing page for business product or service, with hero, features, and CTA section.</p>
+            </div>
+        </div>
+                <!-- Project 4 -->
+        <div class="item">
+            <img src="project4.jpg" alt="WordPress Design" loading="lazy">
+            <div class="overlay">
+                <h3>WordPress Design</h3>
+                <p>I designed a modern and clean business website using WordPress.
+This website is fully responsive and works perfectly on all devices.</p>
+            </div>
+        </div>
+        <!-- Project 5 -->
+        <div class="item">
+            <img src="project5.jpg" alt="WordPress Design" loading="lazy">
+            <div class="overlay">
+                <h3>Clean UI</h3>
+                <p>I I created an online learning platform website with a modern UI design.
+This website includes course listings, categories, and user-friendly navigation.</p>
+            </div>
+        </div>
+        <!-- Project 6 -->
+        <div class="item">
+            <img src="project6.jpg" alt="WordPress Design" loading="lazy">
+            <div class="overlay">
+                <h3>Parallax Design</h3>
+                <p>I developed a creative and visually attractive travel website using WordPress.
+This project features parallax effects, clean layout, and engaging design.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Portfolio overlay hover
+    const items = document.querySelectorAll('.portfolio-grid .item');
+    items.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            const overlay = item.querySelector('.overlay');
+            overlay.style.opacity = '1';
+        });
+        item.addEventListener('mouseleave', () => {
+            const overlay = item.querySelector('.overlay');
+            overlay.style.opacity = '0';
+        });
+    });
+</script>
+
+<!-- Services Section -->
+<section class="services" id="services">
+    <h2>Services</h2>
+    <div class="service">✔ Website Design</div>
+    <div class="service">✔ Landing Page</div>
+    <div class="service">✔ Portfolio Website</div>
+    <div class="service">✔ Business Website</div>
+    <div class="service">✔ WordPress Website</div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <span style="color:#f39c12;">anytest@gmail.com</span></p>
+    <p>Phone: <span style="color:#f39c12;">030000000000</span></p>
+    <p>Location: Pakistan</p>
+    <a href="anytest@gmail.com">Email Me</a>
+    <a href="https://wa.me/030000000000" target="_blank">Chat on WhatsApp</a>
+</section>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/030000000000" target="_blank" class="whatsapp">WhatsApp</a>
+
+<!-- Footer -->
+<footer>
+    &copy; 2026 Waleed | All Rights Reserved
+</footer>
+
+</body>
+</html>

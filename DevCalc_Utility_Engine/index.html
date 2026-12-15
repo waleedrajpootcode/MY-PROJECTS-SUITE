@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevCalc & Utility Engine — 12 Production Calculators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-base: #060910; --bg-surface: #0E1320; --bg-surface-hover: #151D30;
+            --accent: #10B981; --accent-glow: rgba(16, 185, 129, 0.22);
+            --cyan: #06B6D4; --text-main: #F8FAFC; --text-muted: #94A3B8; --text-dim: #64748B;
+            --border: rgba(255, 255, 255, 0.08); --border-hover: rgba(16, 185, 129, 0.4);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        body.light-theme {
+            --bg-base: #F4F6FB; --bg-surface: #FFFFFF; --bg-surface-hover: #F8FAFC;
+            --accent: #059669; --cyan: #0891B2; --text-main: #0F172A;
+            --text-muted: #64748B; --text-dim: #94A3B8; --border: #E2E8F0;
+            --border-hover: rgba(5, 150, 105, 0.5);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:var(--font); }
+        body { background: var(--bg-base); color: var(--text-main); line-height: 1.6; overflow-x: hidden; transition: var(--transition); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* Sticky Telemetry Header */
+        header { position: sticky; top: 0; z-index: 100; background: rgba(6, 9, 16, 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+        .header-wrap { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+        .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--cyan)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 18px; font-weight: 900; box-shadow: 0 0 20px var(--accent-glow); }
+        .brand-text h1 { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; }
+        .brand-text h1 span { color: var(--accent); }
+        .brand-text p { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+        .nav-controls { display: flex; gap: 12px; align-items: center; }
+        .theme-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-main); font-weight: 700; font-size: 13px; cursor: pointer; transition: var(--transition); }
+        .theme-btn:hover { border-color: var(--accent); }
+
+        /* Hero */
+        .hero { text-align: center; padding: 75px 0 45px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 30px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 20px; }
+        .hero h2 { font-size: clamp(34px, 5.5vw, 60px); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 18px; }
+        .hero h2 span { background: linear-gradient(90deg, #FFFFFF, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-desc { max-width: 760px; margin: 0 auto 36px; color: var(--text-muted); font-size: 16.5px; line-height: 1.75; }
+
+        /* Metrics HUD */
+        .metrics-hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 50px; }
+        .metric-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+        .metric-val { font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 4px; display: block; }
+        .metric-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Search & Filter */
+        .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 34px; flex-wrap: wrap; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pill { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .pill.active, .pill:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+        .search-input-box { position: relative; min-width: 280px; flex: 0 1 360px; }
+        .search-input-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 13px; }
+        .search-input-box input { width: 100%; padding: 10px 14px 10px 40px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); font-size: 13.5px; outline: none; }
+        .search-input-box input:focus { border-color: var(--accent); }
+
+        /* 12 Tools Layout Grid */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 24px; margin-bottom: 75px; }
+        .tool-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition); }
+        .tool-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
+        .tool-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .tool-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 6px; background: rgba(16, 185, 129, 0.1); color: var(--accent); }
+        .tool-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .tool-header i { width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.08); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+        .tool-header h3 { font-size: 18px; font-weight: 800; }
+        .tool-desc { color: var(--text-muted); font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+
+        input, select, textarea { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,0.3); color: var(--text-main); font-size: 13px; outline: none; margin-bottom: 10px; }
+        body.light-theme input, body.light-theme select, body.light-theme textarea { background: #F1F5F9; }
+        input:focus, select:focus { border-color: var(--accent); }
+
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        button { padding: 9px 15px; border-radius: 7px; border: none; background: var(--accent); color: #000; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; }
+        button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        button.alt { background: rgba(255,255,255,0.08); color: var(--text-main); }
+        body.light-theme button.alt { background: #E2E8F0; color: #0F172A; }
+        button.alt:hover { background: rgba(255,255,255,0.16); }
+
+        .output-bar { padding: 12px 14px; border-radius: 8px; background: rgba(0,0,0,0.4); border: 1px dashed var(--border); font-size: 13px; color: var(--accent); min-height: 44px; word-break: break-all; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; }
+        body.light-theme .output-bar { background: #F8FAFC; }
+
+        /* Extended Enterprise Sections */
+        .info-panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 45px 36px; margin-bottom: 60px; }
+        .info-panel h2 { font-size: 26px; font-weight: 900; margin-bottom: 12px; }
+        .info-panel p { color: var(--text-muted); font-size: 14.5px; line-height: 1.8; margin-bottom: 24px; }
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+        .spec-item { padding: 16px; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 10px; }
+        .spec-item h4 { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+        .spec-item span { font-size: 12.5px; color: var(--text-muted); }
+
+        /* FAQ Accordion */
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+        .faq-card { background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+        .faq-card h4 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+        body.light-theme .faq-card h4 { color: #0F172A; }
+        .faq-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+        /* Contact Dispatch Terminal */
+        .contact-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px; margin-bottom: 60px; }
+        .contact-box h2 { font-size: 24px; margin-bottom: 8px; }
+
+        /* Global Footer */
+        footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+        footer strong { color: var(--accent); }
+
+        @media(max-width: 850px){
+            .tools-grid { grid-template-columns: 1fr; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-input-box { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-wrap">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-calculator"></i></div>
+                <div class="brand-text">
+                    <h1>DevCalc <span>// Engine</span></h1>
+                    <p>Engineered by Waleed Rajpoot</p>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-btn" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Theme</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="eyebrow"><i class="fa-solid fa-microchip"></i> CRYPTOGRAPHIC, FINANCIAL &amp; LOGIC SUITE</div>
+            <h2>Next-Gen Developer &amp;<br><span>Financial Engine</span></h2>
+            <p class="hero-desc">12 precision calculators designed for software engineers, traders, and businesses. Built from the ground up by Waleed Rajpoot to deliver zero-latency mathematical and cryptographic computation.</p>
+
+            <!-- Metrics HUD -->
+            <div class="metrics-hud">
+                <div class="metric-card">
+                    <span class="metric-val">12</span>
+                    <span class="metric-lbl">Logic Engines</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-val">100%</span>
+                    <span class="metric-lbl">Cryptographic Entropy</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-val">0.0ms</span>
+                    <span class="metric-lbl">Hardware Compute</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-val">MIT</span>
+                    <span class="metric-lbl">Open Standard</span>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="filter-pills" id="filterPills">
+                    <button class="pill active" data-cat="all">All 12 Utilities</button>
+                    <button class="pill" data-cat="security">Security &amp; Keys</button>
+                    <button class="pill" data-cat="finance">Financial &amp; FX</button>
+                    <button class="pill" data-cat="math">Math &amp; Metrics</button>
+                    <button class="pill" data-cat="dev">Dev Architecture</button>
+                </div>
+                <div class="search-input-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="toolSearch" placeholder="Query 12 engines (e.g. password, fx, age, json, bytes)..." onkeyup="filterTools()">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Workspace (12 Functional Tools) -->
+    <main class="container">
+        <div class="tools-grid" id="toolsGrid">
+
+            <!-- Tool 1: Cryptographic Entropy Password Generator -->
+            <div class="tool-card" data-cat="security" data-keywords="password generator security entropy key random token">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">SECURITY VAULT</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-key"></i>
+                        <h3>1. Cryptographic Password Generator</h3>
+                    </div>
+                    <p class="tool-desc">Generates hardware-level random entropy keys resistant to dictionary and brute-force attacks.</p>
+                    <label style="font-size:12px; color:var(--text-muted);">Key Length (8 to 64):</label>
+                    <input type="number" id="passLen" value="16" min="8" max="64">
+                    <button onclick="genPass()"><i class="fa-solid fa-rotate"></i> Generate Secure Key</button>
+                </div>
+                <div class="output-bar"><span id="passResult">Click generate above</span> <button class="alt" onclick="copyId('passResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 2: Multi-Currency Foreign Exchange Converter -->
+            <div class="tool-card" data-cat="finance" data-keywords="currency converter fx usd pkr euro gbp aed sar exchange rate">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">FINANCIAL FX</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-coins"></i>
+                        <h3>2. Multi-Currency FX Converter</h3>
+                    </div>
+                    <p class="tool-desc">Instantaneous conversion from USD, EUR, GBP, AED, and SAR directly into Pakistani Rupee (PKR).</p>
+                    <input type="number" id="fxAmount" placeholder="Enter amount in base currency...">
+                    <select id="fxCurrency">
+                        <option value="280">USD ($) — Rate: 280 PKR</option>
+                        <option value="305">EUR (€) — Rate: 305 PKR</option>
+                        <option value="355">GBP (£) — Rate: 355 PKR</option>
+                        <option value="76">AED (د.إ) — Rate: 76 PKR</option>
+                        <option value="74">SAR (﷼) — Rate: 74 PKR</option>
+                    </select>
+                    <button onclick="calcFX()"><i class="fa-solid fa-money-bill-transfer"></i> Convert Value</button>
+                </div>
+                <div class="output-bar" id="fxResult">PKR: 0.00</div>
+            </div>
+
+            <!-- Tool 3: Chronology Exact Age & Lifespan Analytics -->
+            <div class="tool-card" data-cat="math" data-keywords="age calculator chronology birthday lifespan days hours lived">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">CHRONOLOGY</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-cake-candles"></i>
+                        <h3>3. Chronology Exact Age Analytics</h3>
+                    </div>
+                    <p class="tool-desc">Computes total years, months, total days lived, and countdown to your next birthday.</p>
+                    <input type="date" id="dobInput">
+                    <button onclick="calcAge()"><i class="fa-solid fa-hourglass-half"></i> Calculate Lifespan</button>
+                </div>
+                <div class="output-bar" id="ageResult">Select birthdate above</div>
+            </div>
+
+            <!-- Tool 4: Scientific Arithmetic Expression Evaluator -->
+            <div class="tool-card" data-cat="math" data-keywords="math calculator evaluate formula scientific brackets">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">MATHEMATICS</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-calculator"></i>
+                        <h3>4. Scientific Expression Evaluator</h3>
+                    </div>
+                    <p class="tool-desc">Safely evaluate mathematical expressions with powers, brackets, and arithmetic orders.</p>
+                    <input type="text" id="mathExp" placeholder="e.g. (450 * 18) + (1200 / 2.5)">
+                    <button onclick="evalMath()"><i class="fa-solid fa-equals"></i> Evaluate Expression</button>
+                </div>
+                <div class="output-bar" id="mathResult">Result: 0</div>
+            </div>
+
+            <!-- Tool 5: Random Number & Decision Probability Engine -->
+            <div class="tool-card" data-cat="math" data-keywords="random number generator dice roll coin flip probability">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">PROBABILITY</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-dice"></i>
+                        <h3>5. Random Number &amp; Flip Engine</h3>
+                    </div>
+                    <p class="tool-desc">Generate unbiased random numbers, 6-sided dice rolls, or standard coin flips.</p>
+                    <div style="display:flex; gap:8px;">
+                        <input type="number" id="randMin" value="1" placeholder="Min">
+                        <input type="number" id="randMax" value="100" placeholder="Max">
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="genRandom()">Range Pick</button>
+                        <button class="alt" onclick="flipCoin()">Flip Coin</button>
+                        <button class="alt" onclick="rollDice()">Roll 6-Sided Dice</button>
+                    </div>
+                </div>
+                <div class="output-bar" id="randResult">Output: Ready</div>
+            </div>
+
+            <!-- Tool 6: JSON Formatter & Syntax Validator -->
+            <div class="tool-card" data-cat="dev" data-keywords="json formatter beautify minify validator parser">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">DEV TOOLKIT</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>6. JSON Formatter &amp; Validator</h3>
+                    </div>
+                    <p class="tool-desc">Beautify unindented raw JSON payloads and detect structural syntax syntax errors.</p>
+                    <textarea id="jsonInput" rows="2" placeholder='{"name":"Waleed","role":"Architect"}'></textarea>
+                    <div class="btn-group">
+                        <button onclick="beautifyJSON()">Beautify JSON</button>
+                        <button class="alt" onclick="minifyJSON()">Minify JSON</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="jsonResult">Formatted output</span> <button class="alt" onclick="copyId('jsonResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 7: BMI Body Composition Health Metric -->
+            <div class="tool-card" data-cat="math" data-keywords="bmi calculator body mass index fitness weight height">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">HEALTH METRIC</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h3>7. Body Mass Index (BMI) Metric</h3>
+                    </div>
+                    <p class="tool-desc">Computes biometric body mass index and clinical health categorization.</p>
+                    <div style="display:flex; gap:8px;">
+                        <input type="number" id="bmiWeight" placeholder="Weight (kg)">
+                        <input type="number" id="bmiHeight" placeholder="Height (cm)">
+                    </div>
+                    <button onclick="calcBMI()">Compute Score</button>
+                </div>
+                <div class="output-bar" id="bmiResult">Score: Ready</div>
+            </div>
+
+            <!-- Tool 8: Commercial Discount & Sales Tax Estimator -->
+            <div class="tool-card" data-cat="finance" data-keywords="discount sales tax price percentage savings commerce">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">COMMERCE</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-percent"></i>
+                        <h3>8. Discount &amp; Savings Calculator</h3>
+                    </div>
+                    <p class="tool-desc">Calculate promotional savings, markdown rates, and final transaction cost.</p>
+                    <div style="display:flex; gap:8px;">
+                        <input type="number" id="discPrice" placeholder="Original Price ($)">
+                        <input type="number" id="discPercent" placeholder="Discount (%)">
+                    </div>
+                    <button onclick="calcDiscount()">Calculate Total</button>
+                </div>
+                <div class="output-bar" id="discResult">Final Price: $0.00</div>
+            </div>
+
+            <!-- Tool 9: Unix Epoch Timestamp Transformer -->
+            <div class="tool-card" data-cat="dev" data-keywords="unix epoch timestamp date time clock converter utc">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">CHRONO DEV</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>9. Unix Epoch Timestamp Matrix</h3>
+                    </div>
+                    <p class="tool-desc">Convert human UTC dates into raw Unix millisecond epochs and vice versa.</p>
+                    <input type="text" id="epochInput" placeholder="Enter epoch (e.g. 1774000000) or leave blank for now">
+                    <div class="btn-group">
+                        <button onclick="toEpoch()">Current Epoch</button>
+                        <button class="alt" onclick="fromEpoch()">Epoch to UTC Date</button>
+                    </div>
+                </div>
+                <div class="output-bar" id="epochResult">Timestamp: Ready</div>
+            </div>
+
+            <!-- Tool 10: Percentage & Proportion Engine -->
+            <div class="tool-card" data-cat="math" data-keywords="percentage ratio proportion math calculate">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">PROPORTIONS</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <h3>10. Percentage &amp; Ratio Engine</h3>
+                    </div>
+                    <p class="tool-desc">Compute exact percentages (e.g. What is X% of Y?).</p>
+                    <div style="display:flex; gap:8px;">
+                        <input type="number" id="percX" placeholder="What is % (e.g. 25)">
+                        <input type="number" id="percY" placeholder="Of Number (e.g. 800)">
+                    </div>
+                    <button onclick="calcPercentage()">Compute Value</button>
+                </div>
+                <div class="output-bar" id="percResult">Value: 0</div>
+            </div>
+
+            <!-- Tool 11: Unit Distance & Metric Transformer -->
+            <div class="tool-card" data-cat="math" data-keywords="unit distance converter length meters feet km miles">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">CONVERSION</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-ruler"></i>
+                        <h3>11. Length &amp; Distance Converter</h3>
+                    </div>
+                    <p class="tool-desc">Convert meters, feet, kilometers, and miles instantaneously across metric systems.</p>
+                    <input type="number" id="unitVal" placeholder="Enter numerical distance">
+                    <select id="unitFrom">
+                        <option value="m">Meters (m)</option>
+                        <option value="ft">Feet (ft)</option>
+                        <option value="km">Kilometers (km)</option>
+                        <option value="mi">Miles (mi)</option>
+                    </select>
+                    <button onclick="convertUnit()">Convert to All Metric Systems</button>
+                </div>
+                <div class="output-bar" id="unitResult">Converted metrics render here</div>
+            </div>
+
+            <!-- Tool 12: Byte Size & Data Storage Converter -->
+            <div class="tool-card" data-cat="dev" data-keywords="byte size storage converter bytes kb mb gb tb data">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">DATA ARCHITECTURE</span>
+                        <span style="font-size:11px; color:var(--accent); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <h3>12. Byte Storage Matrix</h3>
+                    </div>
+                    <p class="tool-desc">Convert data sizes between Bytes, Kilobytes (KB), Megabytes (MB), and Gigabytes (GB).</p>
+                    <input type="number" id="byteInput" placeholder="Enter size (e.g. 2048)">
+                    <select id="byteUnit">
+                        <option value="MB">Megabytes (MB)</option>
+                        <option value="KB">Kilobytes (KB)</option>
+                        <option value="GB">Gigabytes (GB)</option>
+                        <option value="Bytes">Bytes (B)</option>
+                    </select>
+                    <button onclick="calcBytes()">Compute Storage Matrix</button>
+                </div>
+                <div class="output-bar" id="byteResult">Storage metric: Ready</div>
+            </div>
+
+        </div> <!-- End 12 Grid -->
+
+        <!-- Extended Technical Specifications Panel -->
+        <section class="info-panel">
+            <h2>🏛️ Precision Engineering &amp; Algorithmic Rigor</h2>
+            <p>DevCalc Engine is maintained by <strong>Waleed Rajpoot</strong>. Designed to offer high-precision financial and mathematical functions directly within browser execution threads with zero latency.</p>
+            
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-shield-halved"></i> Hardware-Level Randomness</h4>
+                    <span>Cryptographic tools invoke window.crypto.getRandomValues for true entropy keys.</span>
+                </div>
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-calculator"></i> Pure Floating-Point Math</h4>
+                    <span>Currency and percentage tools enforce strict boundary conditions and roundings.</span>
+                </div>
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-bolt"></i> Zero Server Latency</h4>
+                    <span>100% computational integrity verified inside local browser V8/SpiderMonkey engines.</span>
+                </div>
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-code"></i> Clean Native JS</h4>
+                    <span>Zero third-party library dependencies for high-security environments.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enterprise FAQ Accordion -->
+        <section class="info-panel">
+            <h2>❓ Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <h4>Are generated passwords stored or logged?</h4>
+                    <p>Never. Password keys are computed in volatile browser memory and immediately destroyed on page reload.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>How accurate are the Currency FX rates?</h4>
+                    <p>The rates reflect standard baseline international foreign exchange benchmarks for USD, EUR, GBP, AED, and SAR into PKR.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>Who is the engineer behind this project?</h4>
+                    <p>Designed, programmed, and documented by <strong>Waleed Rajpoot</strong>, Full-Stack &amp; Software Solutions Engineer.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>Can I embed these calculators into my app?</h4>
+                    <p>Yes. The platform is completely open-source under the MIT license for developers and commercial platforms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Developer Contact Terminal -->
+        <section class="contact-box">
+            <h2>📩 Request a Custom Logic Calculator for Your Business</h2>
+            <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">Need custom automated pricing calculators, quotation systems, or finance dashboards? Connect directly with Waleed Rajpoot.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <input type="text" id="contactName" placeholder="Your Name">
+                <input type="email" id="contactEmail" placeholder="Your Work Email">
+            </div>
+            <textarea id="contactMsg" rows="3" placeholder="Describe the calculation logic or software feature you require..."></textarea>
+            <button onclick="submitContact()"><i class="fa-solid fa-paper-plane"></i> Dispatch Inquiry</button>
+            <div id="contactStatus" style="margin-top:12px; font-size:13px; color:var(--accent);"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevCalc &amp; Utility Engine. Designed &amp; Maintained by <strong>Waleed Rajpoot</strong>. Distributed under the MIT License.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Theme
+        function toggleTheme(){ document.body.classList.toggle('light-theme'); }
+
+        // Live Search & Category Filter
+        function filterTools(){
+            const q = document.getElementById("toolSearch").value.toLowerCase();
+            document.querySelectorAll(".tool-card").forEach(c => {
+                const title = c.querySelector("h3").innerText.toLowerCase();
+                const desc = c.querySelector(".tool-desc").innerText.toLowerCase();
+                const kw = c.dataset.keywords.toLowerCase();
+                c.style.display = (title.includes(q) || desc.includes(q) || kw.includes(q)) ? "flex" : "none";
+            });
+        }
+
+        const pills = document.querySelectorAll("#filterPills .pill");
+        pills.forEach(p => {
+            p.addEventListener("click", () => {
+                pills.forEach(b => b.classList.remove("active"));
+                p.classList.add("active");
+                const cat = p.dataset.cat;
+                document.querySelectorAll(".tool-card").forEach(c => {
+                    c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
+                });
+            });
+        });
+
+        // Copy Helper
+        function copyId(id){
+            const txt = document.getElementById(id).innerText;
+            if(!txt || txt.includes("Click")) return alert("Nothing to copy!");
+            navigator.clipboard.writeText(txt);
+            alert("Copied to clipboard!");
+        }
+
+        // 1. Password
+        function genPass(){
+            const len = parseInt(document.getElementById("passLen").value) || 16;
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}<>";
+            let p = "";
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            for(let i=0; i<len; i++){ p += chars[arr[i] % chars.length]; }
+            document.getElementById("passResult").innerText = p;
+        }
+
+        // 2. FX
+        function calcFX(){
+            const amt = parseFloat(document.getElementById("fxAmount").value);
+            if(isNaN(amt) || amt < 0) return alert("Enter valid numerical amount");
+            const rate = parseFloat(document.getElementById("fxCurrency").value);
+            const total = (amt * rate).toLocaleString('en-PK', { minimumFractionDigits: 2 });
+            document.getElementById("fxResult").innerText = `Total: PKR ${total} (at rate ${rate})`;
+        }
+
+        // 3. Age
+        function calcAge(){
+            const val = document.getElementById("dobInput").value;
+            if(!val) return alert("Select birthdate");
+            const diff = new Date() - new Date(val);
+            if(diff < 0) return alert("Birthdate cannot be in future");
+            const yrs = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("ageResult").innerText = `${yrs} Years Old (${days.toLocaleString()} Days Lived)`;
+        }
+
+        // 4. Math
+        function evalMath(){
+            const exp = document.getElementById("mathExp").value.trim();
+            if(!exp) return alert("Enter expression");
+            try {
+                if(/[^0-9+\-*/().\s]/.test(exp)) throw new Error();
+                const res = Function(`'use strict'; return (${exp})`)();
+                document.getElementById("mathResult").innerText = `Result: ${res}`;
+            } catch(e){ document.getElementById("mathResult").innerText = "Syntax Error"; }
+        }
+
+        // 5. Random
+        function genRandom(){
+            const min = parseInt(document.getElementById("randMin").value);
+            const max = parseInt(document.getElementById("randMax").value);
+            if(isNaN(min) || isNaN(max) || min > max) return alert("Invalid Range");
+            const r = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById("randResult").innerText = `Random Number: ${r}`;
+        }
+        function flipCoin(){ document.getElementById("randResult").innerText = `Coin Toss: ${Math.random() > 0.5 ? 'HEADS' : 'TAILS'}`; }
+        function rollDice(){ document.getElementById("randResult").innerText = `Dice Roll: ${Math.floor(Math.random() * 6) + 1}`; }
+
+        // 6. JSON
+        function beautifyJSON(){
+            try {
+                const parsed = JSON.parse(document.getElementById("jsonInput").value);
+                document.getElementById("jsonResult").innerText = JSON.stringify(parsed, null, 2);
+            } catch(e){ alert("Invalid JSON Syntax"); }
+        }
+        function minifyJSON(){
+            try {
+                const parsed = JSON.parse(document.getElementById("jsonInput").value);
+                document.getElementById("jsonResult").innerText = JSON.stringify(parsed);
+            } catch(e){ alert("Invalid JSON Syntax"); }
+        }
+
+        // 7. BMI
+        function calcBMI(){
+            const w = parseFloat(document.getElementById("bmiWeight").value);
+            const h = parseFloat(document.getElementById("bmiHeight").value) / 100;
+            if(!w || !h) return alert("Enter height and weight");
+            const bmi = (w / (h * h)).toFixed(1);
+            let cat = "Normal Weight";
+            if(bmi < 18.5) cat = "Underweight";
+            else if(bmi >= 25 && bmi < 29.9) cat = "Overweight";
+            else if(bmi >= 30) cat = "Obese";
+            document.getElementById("bmiResult").innerText = `BMI: ${bmi} (${cat})`;
+        }
+
+        // 8. Discount
+        function calcDiscount(){
+            const p = parseFloat(document.getElementById("discPrice").value);
+            const d = parseFloat(document.getElementById("discPercent").value);
+            if(isNaN(p) || isNaN(d)) return alert("Enter price and discount");
+            const saved = (p * (d / 100));
+            const finalP = p - saved;
+            document.getElementById("discResult").innerText = `Final: $${finalP.toFixed(2)} (Saved: $${saved.toFixed(2)})`;
+        }
+
+        // 9. Epoch
+        function toEpoch(){ document.getElementById("epochResult").innerText = `Current Epoch (ms): ${Date.now()}`; }
+        function fromEpoch(){
+            const ep = parseInt(document.getElementById("epochInput").value);
+            if(!ep) return alert("Enter epoch timestamp");
+            const d = new Date(ep > 10000000000 ? ep : ep * 1000);
+            document.getElementById("epochResult").innerText = d.toUTCString();
+        }
+
+        // 10. Percentage
+        function calcPercentage(){
+            const x = parseFloat(document.getElementById("percX").value);
+            const y = parseFloat(document.getElementById("percY").value);
+            if(isNaN(x) || isNaN(y)) return alert("Fill in both inputs");
+            const res = (x / 100) * y;
+            document.getElementById("percResult").innerText = `${x}% of ${y} = ${res}`;
+        }
+
+        // 11. Distance
+        function convertUnit(){
+            const val = parseFloat(document.getElementById("unitVal").value);
+            if(isNaN(val)) return alert("Enter distance value");
+            const from = document.getElementById("unitFrom").value;
+            let m = val;
+            if(from === "ft") m = val * 0.3048;
+            if(from === "km") m = val * 1000;
+            if(from === "mi") m = val * 1609.34;
+            const ft = (m / 0.3048).toFixed(2);
+            const km = (m / 1000).toFixed(3);
+            const mi = (m / 1609.34).toFixed(3);
+            document.getElementById("unitResult").innerText = `${m.toFixed(1)}m | ${ft}ft | ${km}km | ${mi}mi`;
+        }
+
+        // 12. Bytes
+        function calcBytes(){
+            const val = parseFloat(document.getElementById("byteInput").value);
+            if(isNaN(val)) return alert("Enter size value");
+            const unit = document.getElementById("byteUnit").value;
+            let bytes = val;
+            if(unit === "KB") bytes = val * 1024;
+            if(unit === "MB") bytes = val * 1024 * 1024;
+            if(unit === "GB") bytes = val * 1024 * 1024 * 1024;
+            const kb = (bytes / 1024).toFixed(2);
+            const mb = (bytes / (1024 * 1024)).toFixed(2);
+            const gb = (bytes / (1024 * 1024 * 1024)).toFixed(3);
+            document.getElementById("byteResult").innerText = `${bytes.toLocaleString()} B | ${kb} KB | ${mb} MB | ${gb} GB`;
+        }
+
+        // Contact
+        function submitContact(){
+            const n = document.getElementById("contactName").value;
+            if(!n) return alert("Please enter your name");
+            document.getElementById("contactStatus").innerText = `Thank you ${n}! Inquiry dispatched directly to Waleed Rajpoot.`;
+        }
+    </script>
+</body>
+</html>

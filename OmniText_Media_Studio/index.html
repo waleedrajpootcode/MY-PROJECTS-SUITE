@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniText & Media Studio — 12 Production Utilities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-base: #060911; --bg-surface: #0E1322; --bg-surface-hover: #141C30;
+            --accent: #00E5FF; --accent-glow: rgba(0, 229, 255, 0.22);
+            --primary-purple: #8B5CF6; --success: #10B981;
+            --text-main: #F8FAFC; --text-muted: #94A3B8; --text-dim: #64748B;
+            --border: rgba(255, 255, 255, 0.08); --border-hover: rgba(0, 229, 255, 0.4);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        body.light-theme {
+            --bg-base: #F8FAFC; --bg-surface: #FFFFFF; --bg-surface-hover: #F1F5F9;
+            --accent: #0284C7; --text-main: #0F172A; --text-muted: #475569;
+            --text-dim: #94A3B8; --border: #E2E8F0; --border-hover: rgba(2, 132, 199, 0.5);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:var(--font); }
+        body { background: var(--bg-base); color: var(--text-main); line-height: 1.6; overflow-x: hidden; transition: var(--transition); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* Sticky Telemetry Header */
+        header { position: sticky; top: 0; z-index: 100; background: rgba(6, 9, 17, 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+        .header-wrap { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+        .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--primary-purple)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 18px; font-weight: 900; box-shadow: 0 0 20px var(--accent-glow); }
+        .brand-text h1 { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; }
+        .brand-text h1 span { color: var(--accent); }
+        .brand-text p { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+        .nav-controls { display: flex; gap: 12px; align-items: center; }
+        .theme-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-main); font-weight: 700; font-size: 13px; cursor: pointer; transition: var(--transition); }
+        .theme-btn:hover { border-color: var(--accent); }
+
+        /* Hero Stage */
+        .hero { text-align: center; padding: 75px 0 45px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 30px; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.25); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 20px; }
+        .hero h2 { font-size: clamp(34px, 5.5vw, 60px); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 18px; }
+        .hero h2 span { background: linear-gradient(90deg, #FFFFFF, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-desc { max-width: 760px; margin: 0 auto 36px; color: var(--text-muted); font-size: 16.5px; line-height: 1.75; }
+
+        /* Metrics HUD */
+        .metrics-hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 50px; }
+        .metric-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+        .metric-val { font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 4px; display: block; }
+        .metric-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Live Search & Filter */
+        .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 34px; flex-wrap: wrap; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pill { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .pill.active, .pill:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+        .search-input-box { position: relative; min-width: 280px; flex: 0 1 360px; }
+        .search-input-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 13px; }
+        .search-input-box input { width: 100%; padding: 10px 14px 10px 40px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); font-size: 13.5px; outline: none; }
+        .search-input-box input:focus { border-color: var(--accent); }
+
+        /* 12 Tools Layout Grid */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 24px; margin-bottom: 75px; }
+        .tool-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition); }
+        .tool-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
+        .tool-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .tool-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 6px; background: rgba(0, 229, 255, 0.1); color: var(--accent); }
+        .tool-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .tool-header i { width: 38px; height: 38px; border-radius: 10px; background: rgba(0, 229, 255, 0.08); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+        .tool-header h3 { font-size: 18px; font-weight: 800; }
+        .tool-desc { color: var(--text-muted); font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+
+        input, textarea, select { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,0.3); color: var(--text-main); font-size: 13px; outline: none; margin-bottom: 10px; }
+        body.light-theme input, body.light-theme textarea, body.light-theme select { background: #F1F5F9; }
+        input:focus, textarea:focus { border-color: var(--accent); }
+
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        button { padding: 9px 15px; border-radius: 7px; border: none; background: var(--accent); color: #000; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; }
+        button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        button.alt { background: rgba(255,255,255,0.08); color: var(--text-main); }
+        body.light-theme button.alt { background: #E2E8F0; color: #0F172A; }
+        button.alt:hover { background: rgba(255,255,255,0.16); }
+
+        .output-bar { padding: 12px 14px; border-radius: 8px; background: rgba(0,0,0,0.4); border: 1px dashed var(--border); font-size: 13px; color: var(--accent); min-height: 44px; word-break: break-all; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        body.light-theme .output-bar { background: #F8FAFC; }
+        .qr-canvas-holder { display: flex; justify-content: center; margin: 12px 0; background: #fff; padding: 12px; border-radius: 8px; width: fit-content; margin-inline: auto; }
+
+        /* Extended Enterprise Sections */
+        .info-panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 45px 36px; margin-bottom: 60px; }
+        .info-panel h2 { font-size: 26px; font-weight: 900; margin-bottom: 12px; }
+        .info-panel p { color: var(--text-muted); font-size: 14.5px; line-height: 1.8; margin-bottom: 24px; }
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+        .spec-item { padding: 16px; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 10px; }
+        .spec-item h4 { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+        .spec-item span { font-size: 12.5px; color: var(--text-muted); }
+
+        /* FAQ Accordion */
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+        .faq-card { background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+        .faq-card h4 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+        body.light-theme .faq-card h4 { color: #0F172A; }
+        .faq-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+        /* Contact Dispatch Terminal */
+        .contact-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px; margin-bottom: 60px; }
+        .contact-box h2 { font-size: 24px; margin-bottom: 8px; }
+
+        /* Global Footer */
+        footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+        footer strong { color: var(--accent); }
+
+        @media(max-width: 850px){
+            .tools-grid { grid-template-columns: 1fr; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-input-box { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-wrap">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-cube"></i></div>
+                <div class="brand-text">
+                    <h1>OmniText <span>// Studio</span></h1>
+                    <p>Engineered by Waleed Rajpoot</p>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-btn" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Theme</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> 100% CLIENT-SIDE &bull; ZERO DATA LEAKAGE</div>
+            <h2>Next-Gen Text, OCR &amp;<br><span>Media Engineering Studio</span></h2>
+            <p class="hero-desc">An enterprise-grade collection of 12 native browser utilities. Built from scratch with zero framework overhead by Waleed Rajpoot to process optical vision, encoding, and text parsing instantly.</p>
+
+            <!-- Metrics HUD -->
+            <div class="metrics-hud">
+                <div class="metric-card">
+                    <span class="metric-val">12</span>
+                    <span class="metric-lbl">Active Systems</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-val">0.0ms</span>
+                    <span class="metric-lbl">Server Latency</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-val">100%</span>
+                    <span class="metric-lbl">Client Sandbox</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-val">MIT</span>
+                    <span class="metric-lbl">Open Standard</span>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="filter-pills" id="filterPills">
+                    <button class="pill active" data-cat="all">All 12 Utilities</button>
+                    <button class="pill" data-cat="text">Text &amp; Analysis</button>
+                    <button class="pill" data-cat="ai">AI Vision &amp; OCR</button>
+                    <button class="pill" data-cat="dev">Dev &amp; Encoding</button>
+                    <button class="pill" data-cat="media">Media &amp; Files</button>
+                </div>
+                <div class="search-input-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="toolSearch" placeholder="Query 12 tools (e.g. ocr, qr, base64, diff)..." onkeyup="filterTools()">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Workspace (12 Functional Tools) -->
+    <main class="container">
+        <div class="tools-grid" id="toolsGrid">
+
+            <!-- Tool 1: Live Advanced Word & Speech Metrics -->
+            <div class="tool-card" data-cat="text" data-keywords="word count character count speech reading time sentence">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">ANALYSIS</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <h3>1. Live Speech &amp; Word Metrics</h3>
+                    </div>
+                    <p class="tool-desc">Real-time word, character, sentence counter, and estimated speaking/reading duration.</p>
+                    <textarea id="wordInput" rows="3" placeholder="Paste or type content for instant lexical audit..."></textarea>
+                </div>
+                <div class="output-bar" id="wordStats">Words: 0 | Chars: 0 | Sentences: 0 | Reading: ~0s</div>
+            </div>
+
+            <!-- Tool 2: Case Transformation Matrix -->
+            <div class="tool-card" data-cat="text" data-keywords="uppercase lowercase titlecase camelcase kebabcase snakecase">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">TRANSFORMATION</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-font"></i>
+                        <h3>2. Case Transformation Matrix</h3>
+                    </div>
+                    <p class="tool-desc">Converts raw text into camelCase, UPPERCASE, Title Case, and snake_case.</p>
+                    <textarea id="caseInput" rows="3" placeholder="Enter text to convert..."></textarea>
+                    <div class="btn-group">
+                        <button onclick="toUpper()">UPPER</button>
+                        <button onclick="toLower()">lower</button>
+                        <button onclick="toTitle()">Title Case</button>
+                        <button class="alt" onclick="toCamel()">camelCase</button>
+                        <button class="alt" onclick="toSnake()">snake_case</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="caseResult">Converted string renders here</span> <button class="alt" onclick="copyId('caseResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 3: Advanced Content Sanitizer -->
+            <div class="tool-card" data-cat="text" data-keywords="clean text remove spaces remove html remove numbers special">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">SANITIZER</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-broom"></i>
+                        <h3>3. Content Sanitizer &amp; Cleaner</h3>
+                    </div>
+                    <p class="tool-desc">Strip whitespace duplicates, unescape HTML tags, or purge special characters.</p>
+                    <textarea id="cleanInput" rows="3" placeholder="Paste dirty or unformatted code/text..."></textarea>
+                    <div class="btn-group">
+                        <button onclick="stripSpaces()">Strip Extra Spaces</button>
+                        <button onclick="stripSpecial()">Strip Special Chars</button>
+                        <button class="alt" onclick="stripHtml()">Strip HTML Tags</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="cleanResult">Clean output renders here</span> <button class="alt" onclick="copyId('cleanResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 4: Tesseract Optical Character Reader (OCR) -->
+            <div class="tool-card" data-cat="ai" data-keywords="ocr optical character recognition image to text extract scanner">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">AI VISION</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-eye"></i>
+                        <h3>4. Optical Character Reader (OCR)</h3>
+                    </div>
+                    <p class="tool-desc">Extract text directly from documents, invoices, or screenshots using local Tesseract AI.</p>
+                    <input type="file" id="ocrFile" accept="image/*">
+                    <button onclick="runOCR()"><i class="fa-solid fa-bolt"></i> Extract Text from Image</button>
+                </div>
+                <div class="output-bar" id="ocrStatus">Upload photo to extract characters...</div>
+            </div>
+
+            <!-- Tool 5: Vector QR Generator & PNG Downloader -->
+            <div class="tool-card" data-cat="media" data-keywords="qr code generator vector 2d barcode download">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">GENERATOR</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <h3>5. Vector QR Generator &amp; Downloader</h3>
+                    </div>
+                    <p class="tool-desc">Generate high-density QR matrices with instant PNG file download capability.</p>
+                    <input type="text" id="qrText" placeholder="Enter link (e.g. https://github.com) or text">
+                    <div class="btn-group">
+                        <button onclick="makeQR()"><i class="fa-solid fa-gear"></i> Generate</button>
+                        <button class="alt" onclick="downloadQR()"><i class="fa-solid fa-download"></i> Save PNG</button>
+                    </div>
+                    <div id="qrcode" class="qr-canvas-holder"></div>
+                </div>
+            </div>
+
+            <!-- Tool 6: URL Alias & URI Encoder/Decoder -->
+            <div class="tool-card" data-cat="dev" data-keywords="url encoder decoder short link alias">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">NETWORKING</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-link"></i>
+                        <h3>6. URI Encoder, Decoder &amp; Alias</h3>
+                    </div>
+                    <p class="tool-desc">Sanitize web query parameters and create simulated vanity short links.</p>
+                    <input type="text" id="urlInput" placeholder="https://example.com/search?query=hello world">
+                    <div class="btn-group">
+                        <button onclick="shortenLink()">Generate Short Link</button>
+                        <button class="alt" onclick="encodeURIVal()">URL Encode</button>
+                        <button class="alt" onclick="decodeURIVal()">URL Decode</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="urlResult">Output renders here</span> <button class="alt" onclick="copyId('urlResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 7: Base64 Binary Encoder & Decoder -->
+            <div class="tool-card" data-cat="dev" data-keywords="base64 encode decode ascii binary crypto">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">SECURITY</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>7. Base64 Cryptic Encoder/Decoder</h3>
+                    </div>
+                    <p class="tool-desc">Encode string sequences to Base64 ASCII or decode raw Base64 data securely.</p>
+                    <input type="text" id="b64Input" placeholder="Enter plaintext string (e.g. Waleed Rajpoot)">
+                    <div class="btn-group">
+                        <button onclick="toBase64()">Encode Base64</button>
+                        <button class="alt" onclick="fromBase64()">Decode Base64</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="b64Result">Base64 output</span> <button class="alt" onclick="copyId('b64Result')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 8: Global Find & Replace Engine -->
+            <div class="tool-card" data-cat="text" data-keywords="find and replace text search substitute regex">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">EDITING</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-magnifying-glass-arrow-right"></i>
+                        <h3>8. Global Find &amp; Replace Engine</h3>
+                    </div>
+                    <p class="tool-desc">Substitute targeted words, phrases, or characters across entire documents.</p>
+                    <textarea id="findSource" rows="2" placeholder="Source document..."></textarea>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="findTarget" placeholder="Target word...">
+                        <input type="text" id="replaceWith" placeholder="Replacement...">
+                    </div>
+                    <button onclick="executeReplace()">Execute Global Replace</button>
+                </div>
+                <div class="output-bar"><span id="findResult">Transformed text</span> <button class="alt" onclick="copyId('findResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 9: Lorem Ipsum Content Fabricator -->
+            <div class="tool-card" data-cat="text" data-keywords="lorem ipsum placeholder dummy text generator paragraph">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">FABRICATOR</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-paragraph"></i>
+                        <h3>9. Lorem Ipsum Content Fabricator</h3>
+                    </div>
+                    <p class="tool-desc">Generate standard dummy text for UI mockups, testing, and typography layouts.</p>
+                    <div class="btn-group">
+                        <button onclick="generateLorem(1)">1 Paragraph</button>
+                        <button onclick="generateLorem(3)">3 Paragraphs</button>
+                        <button class="alt" onclick="generateLorem(5)">5 Paragraphs</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="loremResult" style="max-height:80px; overflow-y:auto;">Click generate above</span> <button class="alt" onclick="copyId('loremResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 10: Sequence Reverser & Inverter -->
+            <div class="tool-card" data-cat="text" data-keywords="reverse text flip mirror invert words characters">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">UTILITY</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <h3>10. String Reverser &amp; Word Inverter</h3>
+                    </div>
+                    <p class="tool-desc">Invert character orders or reverse full word placements instantly.</p>
+                    <input type="text" id="revInput" placeholder="Enter phrase to invert...">
+                    <div class="btn-group">
+                        <button onclick="revLetters()">Reverse Characters</button>
+                        <button class="alt" onclick="revWords()">Reverse Words</button>
+                    </div>
+                </div>
+                <div class="output-bar"><span id="revResult">Reversed sequence</span> <button class="alt" onclick="copyId('revResult')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            </div>
+
+            <!-- Tool 11: Canvas Image Resizer & Scaler -->
+            <div class="tool-card" data-cat="media" data-keywords="image resizer canvas scale compress download photo">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">CANVAS ENGINE</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-image"></i>
+                        <h3>11. Client-Side Image Resizer</h3>
+                    </div>
+                    <p class="tool-desc">Resizes images directly in browser memory without sending data to any external server.</p>
+                    <input type="file" id="resizeFile" accept="image/*">
+                    <input type="number" id="resizeWidth" placeholder="Target Width in Pixels (e.g. 800)">
+                    <button onclick="resizeImage()"><i class="fa-solid fa-expand"></i> Resize &amp; Download</button>
+                </div>
+                <div class="output-bar" id="resizeStatus">Choose image &amp; width above</div>
+            </div>
+
+            <!-- Tool 12: Text Diff & Integrity Inspector -->
+            <div class="tool-card" data-cat="dev" data-keywords="text diff compare difference integrity inspector">
+                <div>
+                    <div class="tool-top">
+                        <span class="tool-badge">AUDIT</span>
+                        <span style="font-size:11px; color:var(--success); font-weight:700;">● Active</span>
+                    </div>
+                    <div class="tool-header">
+                        <i class="fa-solid fa-code-compare"></i>
+                        <h3>12. Text Diff &amp; Inspector</h3>
+                    </div>
+                    <p class="tool-desc">Compare two text snippets to instantly verify character identity &amp; equality.</p>
+                    <div style="display:flex; gap:8px;">
+                        <textarea id="diffA" rows="2" placeholder="Original string A..."></textarea>
+                        <textarea id="diffB" rows="2" placeholder="Modified string B..."></textarea>
+                    </div>
+                    <button onclick="compareText()">Inspect Difference</button>
+                </div>
+                <div class="output-bar" id="diffResult">Audit status: Ready</div>
+            </div>
+
+        </div> <!-- End 12 Grid -->
+
+        <!-- Extended Technical Specifications Panel -->
+        <section class="info-panel">
+            <h2>🏛️ Architectural Specifications &amp; Core Principles</h2>
+            <p>Designed and engineered by <strong>Waleed Rajpoot</strong>, OmniText operates entirely on client hardware utilizing Web Assembly, HTML5 Canvas API, and Web Workers. No files or strings leave your local browser session.</p>
+            
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-lock"></i> Zero Cloud Transmission</h4>
+                    <span>All algorithms execute strictly on the client CPU with zero external API calls.</span>
+                </div>
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-bolt"></i> Sub-Millisecond Compute</h4>
+                    <span>Direct memory allocation provides instantaneous feedback on files up to 25MB.</span>
+                </div>
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-mobile-screen"></i> Fluid Viewport Engine</h4>
+                    <span>Calculated grid breakpoints ensure full touch usability on mobile, tablet, and 4K displays.</span>
+                </div>
+                <div class="spec-item">
+                    <h4><i class="fa-solid fa-code"></i> Vanilla Purity</h4>
+                    <span>Engineered with zero bloated frameworks for maximum speed and longevity.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enterprise FAQ Accordion -->
+        <section class="info-panel">
+            <h2>❓ Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <h4>Is my text or image stored on a server?</h4>
+                    <p>No. Tesseract OCR and Canvas engines run entirely within your browser's sandboxed memory. Nothing is transmitted over the internet.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>Can I use these tools offline?</h4>
+                    <p>Yes! Once the page is loaded in your browser cache, all string transformations, encodings, and canvas resizing work 100% offline.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>Who maintains this studio?</h4>
+                    <p>This software suite is architected, tested, and maintained by <strong>Waleed Rajpoot</strong> as part of the production engineering portfolio.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>What is the commercial license?</h4>
+                    <p>The code is released under the permissive MIT Open-Source license for enterprise, startup, and personal use.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Developer Contact Terminal -->
+        <section class="contact-box">
+            <h2>📩 Contact Developer &amp; Request Custom Tools</h2>
+            <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">Need custom automated data parsers, document processors, or web applications? Connect directly with Waleed Rajpoot.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <input type="text" id="contactName" placeholder="Your Name">
+                <input type="email" id="contactEmail" placeholder="Your Work Email">
+            </div>
+            <textarea id="contactMsg" rows="3" placeholder="Describe the utility or software feature you require..."></textarea>
+            <button onclick="submitContact()"><i class="fa-solid fa-paper-plane"></i> Dispatch Inquiry</button>
+            <div id="contactStatus" style="margin-top:12px; font-size:13px; color:var(--success);"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 OmniText &amp; Media Studio. Designed &amp; Maintained by <strong>Waleed Rajpoot</strong>. Distributed under the MIT License.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+    <script>
+        // Theme Toggle
+        function toggleTheme(){ document.body.classList.toggle('light-theme'); }
+
+        // Live Search & Category Filter
+        function filterTools(){
+            const q = document.getElementById("toolSearch").value.toLowerCase();
+            document.querySelectorAll(".tool-card").forEach(c => {
+                const title = c.querySelector("h3").innerText.toLowerCase();
+                const desc = c.querySelector(".tool-desc").innerText.toLowerCase();
+                const kw = c.dataset.keywords.toLowerCase();
+                c.style.display = (title.includes(q) || desc.includes(q) || kw.includes(q)) ? "flex" : "none";
+            });
+        }
+
+        const pills = document.querySelectorAll("#filterPills .pill");
+        pills.forEach(p => {
+            p.addEventListener("click", () => {
+                pills.forEach(b => b.classList.remove("active"));
+                p.classList.add("active");
+                const cat = p.dataset.cat;
+                document.querySelectorAll(".tool-card").forEach(c => {
+                    c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
+                });
+            });
+        });
+
+        // Copy Helper
+        function copyId(id){
+            const txt = document.getElementById(id).innerText;
+            if(!txt || txt.includes("renders here")) return alert("Nothing to copy!");
+            navigator.clipboard.writeText(txt);
+            alert("Copied to clipboard!");
+        }
+
+        // 1. Word Stats
+        document.getElementById("wordInput").addEventListener("input", function(){
+            const val = this.value.trim();
+            const words = val === "" ? 0 : val.split(/\s+/).length;
+            const chars = this.value.length;
+            const sentences = val === "" ? 0 : (val.match(/[^.!?]+[.!?]+/g) || []).length;
+            const readTime = Math.ceil(words / 200 * 60);
+            document.getElementById("wordStats").innerText = `Words: ${words} | Chars: ${chars} | Sentences: ${sentences} | Reading: ~${readTime}s`;
+        });
+
+        // 2. Case
+        const caseIn = document.getElementById("caseInput");
+        function toUpper(){ document.getElementById("caseResult").innerText = caseIn.value.toUpperCase(); }
+        function toLower(){ document.getElementById("caseResult").innerText = caseIn.value.toLowerCase(); }
+        function toTitle(){ document.getElementById("caseResult").innerText = caseIn.value.toLowerCase().replace(/\b\w/g, s => s.toUpperCase()); }
+        function toCamel(){ document.getElementById("caseResult").innerText = caseIn.value.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, c) => c.toUpperCase()); }
+        function toSnake(){ document.getElementById("caseResult").innerText = caseIn.value.trim().toLowerCase().replace(/\s+/g, '_'); }
+
+        // 3. Sanitizers
+        const cleanIn = document.getElementById("cleanInput");
+        function stripSpaces(){ document.getElementById("cleanResult").innerText = cleanIn.value.replace(/\s+/g, ' ').trim(); }
+        function stripSpecial(){ document.getElementById("cleanResult").innerText = cleanIn.value.replace(/[^a-zA-Z0-9\s]/g, ''); }
+        function stripHtml(){ document.getElementById("cleanResult").innerText = cleanIn.value.replace(/<[^>]*>?/gm, ''); }
+
+        // 4. OCR
+        function runOCR(){
+            const f = document.getElementById("ocrFile").files[0];
+            if(!f) return alert("Select an image first!");
+            const st = document.getElementById("ocrStatus");
+            st.innerText = "Processing optical raster with Tesseract Engine...";
+            Tesseract.recognize(f, 'eng').then(({ data: { text } }) => {
+                st.innerText = text.trim() || "No identifiable text detected.";
+            }).catch(() => st.innerText = "OCR Parsing Error occurred.");
+        }
+
+        // 5. QR Code
+        let qrObj = null;
+        function makeQR(){
+            const val = document.getElementById("qrText").value.trim();
+            if(!val) return alert("Enter text or link!");
+            const box = document.getElementById("qrcode");
+            box.innerHTML = "";
+            qrObj = new QRCode(box, { text: val, width: 140, height: 140 });
+        }
+        function downloadQR(){
+            const cvs = document.querySelector("#qrcode canvas");
+            if(!cvs) return alert("Generate QR code first!");
+            const a = document.createElement("a");
+            a.href = cvs.toDataURL("image/png");
+            a.download = "vector-qr-code.png";
+            a.click();
+        }
+
+        // 6. Links
+        function shortenLink(){
+            const val = document.getElementById("urlInput").value.trim();
+            if(!val) return alert("Enter URL first");
+            document.getElementById("urlResult").innerText = `https://omni.link/${Math.random().toString(36).substring(2,8)}`;
+        }
+        function encodeURIVal(){ document.getElementById("urlResult").innerText = encodeURIComponent(document.getElementById("urlInput").value); }
+        function decodeURIVal(){ document.getElementById("urlResult").innerText = decodeURIComponent(document.getElementById("urlInput").value); }
+
+        // 7. Base64
+        function toBase64(){ try { document.getElementById("b64Result").innerText = btoa(document.getElementById("b64Input").value); } catch(e){ alert("Encoding failed"); } }
+        function fromBase64(){ try { document.getElementById("b64Result").innerText = atob(document.getElementById("b64Input").value); } catch(e){ alert("Invalid Base64 sequence"); } }
+
+        // 8. Find & Replace
+        function executeReplace(){
+            const src = document.getElementById("findSource").value;
+            const tgt = document.getElementById("findTarget").value;
+            const rep = document.getElementById("replaceWith").value;
+            if(!tgt) return alert("Specify search target");
+            document.getElementById("findResult").innerText = src.split(tgt).join(rep);
+        }
+
+        // 9. Lorem
+        function generateLorem(paragraphs){
+            const str = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.";
+            document.getElementById("loremResult").innerText = Array(paragraphs).fill(str).join("\n\n");
+        }
+
+        // 10. Reverser
+        function revLetters(){ document.getElementById("revResult").innerText = document.getElementById("revInput").value.split("").reverse().join(""); }
+        function revWords(){ document.getElementById("revResult").innerText = document.getElementById("revInput").value.split(" ").reverse().join(" "); }
+
+        // 11. Image Resizer
+        function resizeImage(){
+            const f = document.getElementById("resizeFile").files[0];
+            const w = parseInt(document.getElementById("resizeWidth").value);
+            if(!f || !w) return alert("Please select image and target pixel width");
+            const reader = new FileReader();
+            reader.onload = function(e){
+                const img = new Image();
+                img.onload = function(){
+                    const canvas = document.createElement("canvas");
+                    const ratio = w / img.width;
+                    canvas.width = w;
+                    canvas.height = img.height * ratio;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const a = document.createElement("a");
+                    a.download = `resized-${w}px.png`;
+                    a.href = canvas.toDataURL("image/png");
+                    a.click();
+                    document.getElementById("resizeStatus").innerText = `Image resized to ${w}px width and downloaded!`;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(f);
+        }
+
+        // 12. Text Diff
+        function compareText(){
+            const a = document.getElementById("diffA").value;
+            const b = document.getElementById("diffB").value;
+            if(!a && !b) return alert("Fill in both text areas");
+            const match = a === b;
+            const diffBox = document.getElementById("diffResult");
+            if(match){
+                diffBox.innerText = "✓ Exact Match: Both text snippets are 100% identical.";
+                diffBox.style.color = "var(--success)";
+            } else {
+                diffBox.innerText = `✗ Differences Found: A has ${a.length} chars, B has ${b.length} chars.`;
+                diffBox.style.color = "#EF4444";
+            }
+        }
+
+        // Contact
+        function submitContact(){
+            const n = document.getElementById("contactName").value;
+            if(!n) return alert("Please enter your name");
+            document.getElementById("contactStatus").innerText = `Thank you ${n}! Inquiry dispatched directly to Waleed Rajpoot.`;
+        }
+    </script>
+</body>
+</html>

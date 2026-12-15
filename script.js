@@ -1,351 +1,356 @@
 /* =========================================================
-   NEXUS CORE SUITE — SAAS HUB CONTROLLER
-   Full-stack sandbox engine, live previews & keyboard telemetry
+   WALEED RAJPOOT // CYBERNETIC STUDIO LOGIC ENGINE
    ========================================================= */
 
-const projectsData = [
+// 1. DATA FOR THE 8 LIVE CLUSTERS (CONNECTED TO YOUR FOLDERS)
+const systemsData = [
     {
-        id: "ecommerce-system",
-        title: "ShopEase Global E-Commerce",
-        category: "ecommerce",
-        folder: "Ecommerce_Project",
-        desc: "Enterprise-grade digital retail suite featuring interactive dynamic product carousels, responsive catalog filtering, flash-sale countdown timers, and client-side persistent cart architecture.",
-        tags: ["E-Commerce Engine", "Dynamic Carousels", "Client State Mgmt", "CSS Grid", "Clean JS"],
-        specs: {
-            modules: "12 Sections",
-            perf: "99%",
-            latency: "< 16ms"
-        }
+        title: "OmniText & Media Intelligence Studio",
+        category: "tools",
+        folder: "OmniText_Media_Studio",
+        desc: "Complete 12-tool client-side suite: Tesseract AI OCR, vector QR code generator & PNG downloader, content sanitizer, and Base64 engines.",
+        tags: ["12 Tools", "AI OCR", "Vector QR", "Text Sanitizer", "Zero-Latency"]
     },
     {
-        id: "fashion-storefront",
+        title: "DevCalc & Logic Utility Engine",
+        category: "tools",
+        folder: "DevCalc_Utility_Engine",
+        desc: "Complete 12-calculator suite: Cryptographic entropy password vault, multi-currency USD to PKR FX rates, age chronology, and JSON formatters.",
+        tags: ["12 Engines", "Security Vault", "Currency FX", "JSON Parser", "Pure Math"]
+    },
+    {
+        title: "ShopEase Global Retail Platform",
+        category: "ecommerce",
+        folder: "Ecommerce_Project",
+        desc: "Enterprise shopping platform featuring persistent cart drawers, product filters, flash sale countdown timers, and customer review matrix.",
+        tags: ["E-Commerce", "Cart Drawer", "Product Filters", "Flash Sale", "State Engine"]
+    },
+    {
         title: "Vogue & Trend Fashion Boutique",
         category: "ecommerce",
         folder: "Fashan web project",
-        desc: "Editorial high-fashion apparel platform designed with mobile-first aesthetics, lookbook showcases, instant quick-add workflows, and fluid responsive grid layouts.",
-        tags: ["Fashion Retail", "Responsive Showcase", "CSS Transitions", "Fluid Viewports"],
-        specs: {
-            modules: "Lookbooks",
-            perf: "100%",
-            latency: "< 14ms"
-        }
+        desc: "High-fashion lookbook storefront designed with fluid responsive layouts, rapid quick-add workflows, and modern apparel aesthetics.",
+        tags: ["Fashion Retail", "Lookbook Grid", "Fluid Viewports", "Fast Checkout"]
     },
     {
-        id: "nexa-saas-agency",
-        title: "Nexa SaaS Cloud & Agency Platform",
+        title: "Nexa B2B SaaS & Tech Agency",
         category: "saas",
         folder: "Nexa web Project",
-        desc: "High-velocity B2B SaaS landing architecture featuring futuristic dark-mode aesthetics, feature matrices, interactive service highlights, and conversion funnel optimization.",
-        tags: ["SaaS Platform", "B2B Funnels", "High Conversion", "Dark UI", "Performance"],
-        specs: {
-            modules: "Enterprise",
-            perf: "99.8%",
-            latency: "< 12ms"
-        }
+        desc: "Cybernetic dark-mode SaaS portal featuring multi-tiered pricing matrices, interactive conversion funnels, and enterprise components.",
+        tags: ["SaaS Platform", "B2B Funnels", "Conversion CRO", "Dark Modern UI"]
     },
     {
-        id: "restaurant-management",
-        title: "Gourmet Bistro & Table Reservation",
+        title: "Gourmet Bistro Dining & Reservation",
         category: "hospitality",
         folder: "Resturant web project",
-        desc: "Full-service hospitality web application with interactive chef menus, category-filtered dining options, table booking UX, and rich multimedia presentation.",
-        tags: ["Hospitality", "Interactive Menu", "Booking Workflow", "Clean Typography"],
-        specs: {
-            modules: "Menu Engine",
-            perf: "98.5%",
-            latency: "< 18ms"
-        }
+        desc: "Full-service hospitality platform featuring seasonal chef menus, categorized courses, and automated customer table booking flows.",
+        tags: ["Hospitality", "Interactive Menu", "Table Booking", "Reviews Matrix"]
     },
     {
-        id: "personal-portfolio",
-        title: "Full-Stack Developer Sandbox & Lab",
+        title: "Waleed Rajpoot Developer Lab",
         category: "portfolio",
         folder: "My Portfolio",
-        desc: "Signature personal engineering portfolio demonstrating core full-stack proficiencies, client deliverables, interactive project galleries, and verified technical capabilities.",
-        tags: ["Personal Brand", "Glassmorphic UI", "Core Web Vitals", "Production Ready"],
-        specs: {
-            modules: "Core Showcase",
-            perf: "100%",
-            latency: "< 10ms"
-        }
+        desc: "Signature personal engineering portfolio verifying core technical proficiencies, client deliverables, and verified capabilities.",
+        tags: ["Portfolio", "Code Architecture", "Glassmorphic UI", "Engineering Hub"]
+    },
+    {
+        title: "Living Digital Universe (3D Portal)",
+        category: "portfolio",
+        folder: "Portfolio",
+        desc: "Spatial 3D digital physics environment demonstrating advanced creative frontend web capabilities and interactive physics.",
+        tags: ["3D Physics", "Creative Engineering", "Living Universe", "Signature Lab"]
     }
 ];
 
-/* =========================================
-   DOM NODES & INITIALIZATION
-========================================= */
+// 2. DATA FOR 44 REAL WEBSITE LANDING PAGE UI BLUEPRINTS (PICS/1.JPG TO PICS/44.JPG)
+const blueprintsData = [
+    // --- CATEGORY 1: AI & SAAS DASHBOARDS (Pics/1.jpg to Pics/11.jpg) ---
+    { title: "Cognitive AI Agent SaaS Platform", cat: "saas", img: "Pics/1.jpg" },
+    { title: "CyberWatch Cloud Security Dashboard", cat: "saas", img: "Pics/2.jpg" },
+    { title: "DevFlow Real-Time Analytics UI", cat: "saas", img: "Pics/3.jpg" },
+    { title: "Synthesia Neural AI Voice Console", cat: "saas", img: "Pics/4.jpg" },
+    { title: "HyperScale Kubernetes Cluster Hub", cat: "saas", img: "Pics/5.jpg" },
+    { title: "TaskGrid Agile Sprint Manager", cat: "saas", img: "Pics/6.jpg" },
+    { title: "BioSync Health Telemetry Portal", cat: "saas", img: "Pics/7.jpg" },
+    { title: "CryptoLedger Automated Trading Desk", cat: "saas", img: "Pics/8.jpg" },
+    { title: "Vortex Big Data Streaming Pipeline", cat: "saas", img: "Pics/9.jpg" },
+    { title: "OmniCRM Customer Lifecycle Manager", cat: "saas", img: "Pics/10.jpg" },
+    { title: "NexusPay Global Billing Gateway", cat: "saas", img: "Pics/11.jpg" },
 
-const projectsGrid = document.getElementById("projects-grid");
-const filterPills = document.querySelectorAll(".pill-btn");
-const searchInput = document.getElementById("project-search-input");
-const toastContainer = document.getElementById("toast-container");
+    // --- CATEGORY 2: E-COMMERCE & RETAIL STORES (Pics/12.jpg to Pics/22.jpg) ---
+    { title: "Velvet Luxe Haute Couture Store", cat: "ecom", img: "Pics/12.jpg" },
+    { title: "AeroSprint Performance Sneaker Hub", cat: "ecom", img: "Pics/13.jpg" },
+    { title: "Nordic Minimalist Furniture Studio", cat: "ecom", img: "Pics/14.jpg" },
+    { title: "Geneva Chrono Luxury Watch Store", cat: "ecom", img: "Pics/15.jpg" },
+    { title: "PureBotanics Organic Skincare Lab", cat: "ecom", img: "Pics/16.jpg" },
+    { title: "VoltRide Smart Electric Bicycle Web", cat: "ecom", img: "Pics/17.jpg" },
+    { title: "Solitaire Fine Diamond Boutique", cat: "ecom", img: "Pics/18.jpg" },
+    { title: "BrewArtisan Single-Origin Coffee Hub", cat: "ecom", img: "Pics/19.jpg" },
+    { title: "Acoustix High-Res Audiophile Audio", cat: "ecom", img: "Pics/20.jpg" },
+    { title: "UrbanEdge Streetwear Collection", cat: "ecom", img: "Pics/21.jpg" },
+    { title: "Vanguard Tactical Outdoor Gear", cat: "ecom", img: "Pics/22.jpg" },
 
-// Sandbox Modal Elements
-const sandboxModal = document.getElementById("sandbox-modal");
-const sandboxFrame = document.getElementById("sandbox-frame");
-const sandboxOverlay = document.getElementById("sandbox-overlay");
-const sandboxIframe = document.getElementById("sandbox-iframe");
-const iframeSkeleton = document.getElementById("iframe-skeleton");
-const viewportStage = document.getElementById("viewport-stage");
-const chromeUrlText = document.getElementById("chrome-url-text");
-const chromeExternalLink = document.getElementById("chrome-external-link");
-const modalClose = document.getElementById("modal-close");
-const modalReload = document.getElementById("modal-reload");
-const modalFullscreen = document.getElementById("modal-fullscreen");
-const viewportBtns = document.querySelectorAll(".viewport-btn");
-const copyUrlBtn = document.getElementById("copy-url-btn");
-const dimensionIndicator = document.getElementById("dimension-indicator");
+    // --- CATEGORY 3: AGENCY & CORPORATE PORTALS (Pics/23.jpg to Pics/33.jpg) ---
+    { title: "Apex Horizon Corporate Advisory", cat: "agency", img: "Pics/23.jpg" },
+    { title: "Atelier Vanguard Architecture Firm", cat: "agency", img: "Pics/24.jpg" },
+    { title: "Blackstone Venture Capital Fund", cat: "agency", img: "Pics/25.jpg" },
+    { title: "Sterling Legal Counsel & Litigation", cat: "agency", img: "Pics/26.jpg" },
+    { title: "Belgravia Luxury Real Estate Estates", cat: "agency", img: "Pics/27.jpg" },
+    { title: "PulseMedia Digital Growth Agency", cat: "agency", img: "Pics/28.jpg" },
+    { title: "Polaris Supply Chain Logistics", cat: "agency", img: "Pics/29.jpg" },
+    { title: "Helios Renewable Solar Energy Co", cat: "agency", img: "Pics/30.jpg" },
+    { title: "McKinley Management Consulting Group", cat: "agency", img: "Pics/31.jpg" },
+    { title: "CyberSec Defense & Penetration Lab", cat: "agency", img: "Pics/32.jpg" },
+    { title: "Krypton Web3 Blockchain Foundation", cat: "agency", img: "Pics/33.jpg" },
 
-let activeFilter = "all";
-let searchFilter = "";
-let currentOpenUrl = "";
+    // --- CATEGORY 4: SPECIALIZED VERTICALS (Pics/34.jpg to Pics/44.jpg) ---
+    { title: "PrimeDry Aged Steakhouse & Grill", cat: "services", img: "Pics/34.jpg" },
+    { title: "Ginza Omakase Private Dining Lounge", cat: "services", img: "Pics/35.jpg" },
+    { title: "Trattoria Romana Wood-Fired Pizza", cat: "services", img: "Pics/36.jpg" },
+    { title: "Kyoto Zen Organic Matcha Tearoom", cat: "services", img: "Pics/37.jpg" },
+    { title: "IronDistrict Craft Brewery & Taproom", cat: "services", img: "Pics/38.jpg" },
+    { title: "Le Croissant French Artisan Bakery", cat: "services", img: "Pics/39.jpg" },
+    { title: "Aura Dental Implantology Clinic", cat: "services", img: "Pics/40.jpg" },
+    { title: "Silverstone Exotic Car Hire VIP", cat: "services", img: "Pics/41.jpg" },
+    { title: "Azure Coast Resort & Spa Sanctuary", cat: "services", img: "Pics/42.jpg" },
+    { title: "Horizon Yacht Charter Mediterranean", cat: "services", img: "Pics/43.jpg" },
+    { title: "Equinox Fitness & Martial Arts Club", cat: "services", img: "Pics/44.jpg" }
+];
 
-/* =========================================
-   RENDER FUNCTION
-========================================= */
+/* =========================================================
+   RENDER 8 LIVE SYSTEMS INTO SANDBOX CARDS
+   ========================================================= */
+const systemsGrid = document.getElementById("systems-grid");
 
-function renderProjects(data) {
-    projectsGrid.innerHTML = "";
-
-    if (data.length === 0) {
-        projectsGrid.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-tertiary);">
-                <i class="fa-solid fa-folder-open" style="font-size: 40px; margin-bottom: 16px; color: var(--primary-indigo); display: block;"></i>
-                <h3 style="color: #fff; margin-bottom: 6px;">No Architecture Match Found</h3>
-                <p style="font-size: 13px;">Try adjusting your query or reset the filter pill.</p>
-            </div>
-        `;
-        return;
-    }
-
-    data.forEach((proj) => {
-        // Safe relative path encoding for web servers
-        const projectHref = encodeURI(`./${proj.folder}/index.html`);
-
+function renderLiveSystems(data){
+    systemsGrid.innerHTML = "";
+    data.forEach(sys => {
+        const safeUrl = encodeURI(`./${sys.folder}/index.html`);
         const card = document.createElement("article");
-        card.className = "project-card";
+        card.className = "system-card";
         card.innerHTML = `
             <div>
-                <div class="card-meta-top">
-                    <span class="badge-category">${proj.category}</span>
-                    <span class="badge-status">
-                        <span class="badge-status-dot"></span>
-                        LIVE INSTANCE
-                    </span>
+                <div class="sys-header">
+                    <span class="sys-cat">${sys.category}</span>
+                    <span class="sys-live">LIVE VERIFIED</span>
                 </div>
-
-                <h3 class="card-title">${proj.title}</h3>
-                <p class="card-desc">${proj.desc}</p>
-
-                <!-- Specs Micro-HUD -->
-                <div class="card-specs">
-                    <div class="spec-box">
-                        <span class="spec-val">${proj.specs.modules}</span>
-                        <span class="spec-lbl">Architecture</span>
-                    </div>
-                    <div class="spec-box">
-                        <span class="spec-val">${proj.specs.perf}</span>
-                        <span class="spec-lbl">Lighthouse</span>
-                    </div>
-                    <div class="spec-box">
-                        <span class="spec-val">${proj.specs.latency}</span>
-                        <span class="spec-lbl">Latency</span>
-                    </div>
-                </div>
-
-                <!-- Tech Pills -->
-                <div class="card-tags">
-                    ${proj.tags.map(tag => `<span class="tech-pill">${tag}</span>`).join("")}
+                <h3>${sys.title}</h3>
+                <p>${sys.desc}</p>
+                <div class="tag-box">
+                    ${sys.tags.map(t => `<span class="tech-tag">${t}</span>`).join("")}
                 </div>
             </div>
-
-            <!-- Actions -->
-            <div class="card-cta-group">
-                <button class="btn-action btn-preview" data-url="${projectHref}" data-title="${proj.title}">
-                    <i class="fa-solid fa-circle-play"></i> Live Sandbox
+            <div class="card-actions">
+                <button class="btn btn-primary" onclick="launchSandbox('${safeUrl}', '${sys.title}')">
+                    <i class="fa-solid fa-play"></i> Live Sandbox
                 </button>
-                <a href="${projectHref}" target="_blank" class="btn-action btn-external">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Launch
+                <a href="${safeUrl}" target="_blank" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
                 </a>
             </div>
         `;
-
-        projectsGrid.appendChild(card);
+        systemsGrid.appendChild(card);
     });
-
-    bindPreviewEvents();
 }
 
-/* =========================================
-   SEARCH & FILTER LOGIC
-========================================= */
-
-function applyFilters() {
-    const filtered = projectsData.filter((item) => {
-        const matchesFilter = activeFilter === "all" || item.category === activeFilter;
-        const q = searchFilter.toLowerCase();
-        const matchesQuery = 
-            item.title.toLowerCase().includes(q) ||
-            item.desc.toLowerCase().includes(q) ||
-            item.tags.some(tag => tag.toLowerCase().includes(q));
-
-        return matchesFilter && matchesQuery;
-    });
-
-    renderProjects(filtered);
-}
-
-filterPills.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        filterPills.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        applyFilters();
+// Category filter for 8 Systems
+const sysPills = document.querySelectorAll("#system-pills .pill");
+sysPills.forEach(pill => {
+    pill.addEventListener("click", () => {
+        sysPills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const cat = pill.dataset.cat;
+        renderLiveSystems(cat === "all" ? systemsData : systemsData.filter(s => s.category === cat));
     });
 });
 
-searchInput.addEventListener("input", (e) => {
-    searchFilter = e.target.value.trim();
-    applyFilters();
+// Search input for 8 Systems
+document.getElementById("system-query").addEventListener("input", (e) => {
+    const q = e.target.value.toLowerCase();
+    renderLiveSystems(systemsData.filter(s => 
+        s.title.toLowerCase().includes(q) || 
+        s.desc.toLowerCase().includes(q) ||
+        s.tags.some(t => t.toLowerCase().includes(q))
+    ));
 });
 
-// Quick keyboard search shortcut (press "/" to focus search)
-document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement !== searchInput) {
-        e.preventDefault();
-        searchInput.focus();
-    }
-});
+/* =========================================================
+   RENDER 44 REAL LANDING PAGE BLUEPRINTS GALLERY
+   ========================================================= */
+const galleryGrid = document.getElementById("gallery-grid");
 
-/* =========================================
-   SANDBOX LIVE PREVIEW CONTROLLER
-========================================= */
-
-function showToast(message) {
-    const toast = document.createElement("div");
-    toast.className = "toast";
-    toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
-    toastContainer.appendChild(toast);
-    setTimeout(() => {
-        toast.remove();
-    }, 3000);
+function renderBlueprints(data){
+    galleryGrid.innerHTML = "";
+    data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        card.onclick = () => openLightbox(item.img, item.title);
+        card.innerHTML = `
+            <img class="gallery-thumb" src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80';">
+            <div class="gallery-info">
+                <span>${item.cat.toUpperCase()}</span>
+                <h4>${item.title}</h4>
+            </div>
+        `;
+        galleryGrid.appendChild(card);
+    });
 }
 
-function openSandbox(url, title) {
-    currentOpenUrl = url;
-    iframeSkeleton.classList.remove("is-hidden");
-    
-    // Set source and simulated address
-    sandboxIframe.src = url;
-    const cleanAddress = url.replace("./", "").replace("/index.html", "");
-    chromeUrlText.textContent = `https://nexus-core.internal/${cleanAddress}`;
-    chromeExternalLink.href = url;
+// Category filter for 44 Gallery
+const gTabs = document.querySelectorAll("#gallery-tabs .g-tab");
+gTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        gTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const f = tab.dataset.filter;
+        renderBlueprints(f === "all" ? blueprintsData : blueprintsData.filter(b => b.cat === f));
+    });
+});
 
-    // Reveal modal
-    sandboxModal.classList.add("is-active");
-    sandboxModal.setAttribute("aria-hidden", "false");
+// Lightbox controller
+const lbModal = document.getElementById("lightbox-modal");
+const lbImg = document.getElementById("lightbox-img");
+const lbCap = document.getElementById("lightbox-caption");
+
+function openLightbox(src, title){
+    lbImg.src = src;
+    lbCap.textContent = title;
+    lbModal.classList.add("active");
     document.body.style.overflow = "hidden";
-
-    // Stop loader when iframe ready
-    sandboxIframe.onload = () => {
-        setTimeout(() => {
-            iframeSkeleton.classList.add("is-hidden");
-        }, 250);
-    };
 }
 
-function closeSandbox() {
-    sandboxModal.classList.remove("is-active");
-    sandboxModal.setAttribute("aria-hidden", "true");
-    sandboxIframe.src = "";
-    sandboxFrame.classList.remove("is-fullscreen");
+function closeLightbox(){
+    lbModal.classList.remove("active");
     document.body.style.overflow = "";
 }
 
-function bindPreviewEvents() {
-    document.querySelectorAll(".btn-preview").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const url = btn.getAttribute("data-url");
-            const title = btn.getAttribute("data-title");
-            openSandbox(url, title);
-        });
-    });
+/* =========================================================
+   IN-BROWSER DEVICE SANDBOX RUNNER
+   ========================================================= */
+const sbModal = document.getElementById("sandbox-modal");
+const sbFrame = document.getElementById("sb-frame");
+const sbShell = document.getElementById("sandbox-shell");
+const sbViewport = document.getElementById("sb-viewport");
+const sbUrl = document.getElementById("sb-url");
+const sbExt = document.getElementById("sb-ext");
+
+function launchSandbox(url, title){
+    sbFrame.src = url;
+    sbUrl.textContent = `https://waleed-rajpoot.dev/${url.replace("./","")}`;
+    sbExt.href = url;
+    sbModal.classList.add("active");
+    document.body.style.overflow = "hidden";
 }
 
-/* =========================================
-   DEVICE SWITCHER & CHROME ACTIONS
-========================================= */
+document.getElementById("sb-close").onclick = () => {
+    sbModal.classList.remove("active");
+    sbFrame.src = "";
+    document.body.style.overflow = "";
+};
+document.getElementById("sandbox-backdrop").onclick = document.getElementById("sb-close").onclick;
 
-viewportBtns.forEach((btn) => {
+document.getElementById("sb-reload").onclick = () => { if(sbFrame.src) sbFrame.src = sbFrame.src; };
+document.getElementById("sb-max").onclick = () => sbShell.classList.toggle("fullscreen");
+
+document.querySelectorAll(".sb-dev-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-        viewportBtns.forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".sb-dev-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-
-        const size = btn.dataset.size;
-        viewportStage.className = "viewport-stage"; // Reset
-
-        if (size === "desktop") {
-            dimensionIndicator.textContent = "Viewport: Fluid Desktop (100%)";
-        } else if (size === "laptop") {
-            viewportStage.classList.add("is-laptop");
-            dimensionIndicator.textContent = "Viewport: Laptop HD (1024 x 768)";
-        } else if (size === "tablet") {
-            viewportStage.classList.add("is-tablet");
-            dimensionIndicator.textContent = "Viewport: iPad Air (768 x 1024)";
-        } else if (size === "mobile") {
-            viewportStage.classList.add("is-mobile");
-            dimensionIndicator.textContent = "Viewport: iPhone Pro (390 x 844)";
-        }
+        const dev = btn.dataset.dev;
+        sbViewport.className = `sandbox-viewport ${dev}`;
     });
 });
 
-// Reload Sandbox
-modalReload.addEventListener("click", () => {
-    if (sandboxIframe.src) {
-        iframeSkeleton.classList.remove("is-hidden");
-        sandboxIframe.src = sandboxIframe.src;
-        showToast("Sandbox reloaded");
+/* =========================================================
+   1-CLICK WHATSAPP PACKAGE ORDER DISPATCHER (REALISTIC RATES)
+   ========================================================= */
+const WALEED_WHATSAPP = "923094686025";
+
+function orderPackage(pkgName, usdPrice, pkrPrice){
+    const msg = `Hello Waleed Rajpoot,%0A%0AI want to book the *${pkgName}* package from your digital studio:%0A- Package Price: $${usdPrice} USD (~ PKR ${pkrPrice.toLocaleString()})%0A- Status: Ready to discuss timeline & requirements%0A%0APlease let me know the next steps to start!`;
+    window.open(`https://wa.me/${WALEED_WHATSAPP}?text=${msg}`, '_blank');
+}
+
+/* =========================================================
+   INTERACTIVE QUOTE ESTIMATOR & WHATSAPP GENERATOR
+   (Landing Page starting at PKR 25,000 / E-Com at PKR 60,000)
+   ========================================================= */
+let totalQuoteUSD = 90;
+let totalQuotePKR = 25000;
+
+function updateLiveQuote(){
+    const select = document.getElementById("calc-category");
+    const baseOption = select.options[select.selectedIndex];
+    
+    // Baseline mapped to professional market rates
+    let baseUSD = 90;
+    let basePKR = 25000;
+
+    const val = baseOption.value;
+    if(val === "landing") { baseUSD = 90; basePKR = 25000; }
+    else if(val === "bug_minor") { baseUSD = 20; basePKR = 5500; }
+    else if(val === "bug_deep") { baseUSD = 36; basePKR = 10000; }
+    else if(val === "ecommerce") { baseUSD = 215; basePKR = 60000; }
+    else if(val === "saas") { baseUSD = 450; basePKR = 125000; }
+    else if(val === "custom") { baseUSD = 650; basePKR = 180000; }
+
+    let addonsUSD = 0;
+    let addonsPKR = 0;
+
+    if(document.getElementById("mod-ai").checked) { addonsUSD += 50; addonsPKR += 14000; }
+    if(document.getElementById("mod-wa").checked) { addonsUSD += 15; addonsPKR += 4000; }
+    if(document.getElementById("mod-cart").checked) { addonsUSD += 30; addonsPKR += 8500; }
+    if(document.getElementById("mod-speed").checked) { addonsUSD += 20; addonsPKR += 5500; }
+    if(document.getElementById("mod-theme").checked) { addonsUSD += 15; addonsPKR += 4000; }
+    if(document.getElementById("mod-seo").checked) { addonsUSD += 25; addonsPKR += 7000; }
+
+    totalQuoteUSD = baseUSD + addonsUSD;
+    totalQuotePKR = basePKR + addonsPKR;
+
+    document.getElementById("quote-usd").innerText = `$${totalQuoteUSD} USD`;
+    document.getElementById("quote-pkr").innerText = `(~ PKR ${totalQuotePKR.toLocaleString()})`;
+}
+
+function dispatchQuoteToWhatsApp(){
+    const select = document.getElementById("calc-category");
+    const objName = select.options[select.selectedIndex].text;
+
+    let selectedAddons = [];
+    if(document.getElementById("mod-ai").checked) selectedAddons.push("AI Workflow Integration");
+    if(document.getElementById("mod-wa").checked) selectedAddons.push("WhatsApp Direct Checkout");
+    if(document.getElementById("mod-cart").checked) selectedAddons.push("Slide-over Cart & Filters");
+    if(document.getElementById("mod-speed").checked) selectedAddons.push("95+ PageSpeed Optimization");
+    if(document.getElementById("mod-theme").checked) selectedAddons.push("Dark/Light Mode Theme");
+    if(document.getElementById("mod-seo").checked) selectedAddons.push("Technical SEO Architecture");
+
+    const addonsText = selectedAddons.length > 0 ? selectedAddons.join(", ") : "Standard Core Setup";
+
+    const message = `Hello Waleed Rajpoot,%0A%0AI configured an automated project proposal on your digital studio:%0A- Requirement: ${objName}%0A- Selected Modules: ${addonsText}%0A- Estimated Investment: $${totalQuoteUSD} USD (PKR ${totalQuotePKR.toLocaleString()})%0A%0AI want to start this project with you directly.`;
+    window.open(`https://wa.me/${WALEED_WHATSAPP}?text=${message}`, '_blank');
+}
+
+/* =========================================================
+   CONTACT TERMINAL DISPATCHER TO WHATSAPP
+   ========================================================= */
+function handleFormDispatch(e){
+    e.preventDefault();
+    const name = document.getElementById("c-name").value.trim();
+    const contact = document.getElementById("c-contact").value.trim();
+    const service = document.getElementById("c-service").value;
+    const notes = document.getElementById("c-message").value.trim();
+
+    if(!name || !contact || !notes){
+        alert("Please complete all required fields.");
+        return;
     }
-});
 
-// Fullscreen Toggle
-modalFullscreen.addEventListener("click", () => {
-    sandboxFrame.classList.toggle("is-fullscreen");
-    showToast(sandboxFrame.classList.contains("is-fullscreen") ? "Fullscreen Mode Active" : "Default Mode Restored");
-});
+    const payload = `Hello Waleed Rajpoot,%0A%0A*New Project Brief from your Studio:*%0A- Client Name: ${name}%0A- Contact Info: ${contact}%0A- Service Required: ${service}%0A- Project Challenge: ${notes}%0A%0APlease review and connect back with me!`;
+    window.open(`https://wa.me/${WALEED_WHATSAPP}?text=${payload}`, '_blank');
+}
 
-// Copy URL
-copyUrlBtn.addEventListener("click", () => {
-    if (currentOpenUrl) {
-        const fullPath = new URL(currentOpenUrl, window.location.href).href;
-        navigator.clipboard.writeText(fullPath).then(() => {
-            showToast("Direct Sandbox URL copied to clipboard");
-        });
-    }
-});
-
-// Modal Close Listeners
-modalClose.addEventListener("click", closeSandbox);
-sandboxOverlay.addEventListener("click", closeSandbox);
-
-// Hotkeys Management
-document.addEventListener("keydown", (e) => {
-    if (!sandboxModal.classList.contains("is-active")) return;
-
-    if (e.key === "Escape") {
-        closeSandbox();
-    } else if (e.key === "1") {
-        document.querySelector('[data-size="desktop"]').click();
-    } else if (e.key === "2") {
-        document.querySelector('[data-size="laptop"]').click();
-    } else if (e.key === "3") {
-        document.querySelector('[data-size="tablet"]').click();
-    } else if (e.key === "4") {
-        document.querySelector('[data-size="mobile"]').click();
-    } else if (e.key.toLowerCase() === "f") {
-        modalFullscreen.click();
-    }
-});
-
-// Boot the ecosystem
-renderProjects(projectsData);
+/* =========================================================
+   INITIALIZATION
+   ========================================================= */
+renderLiveSystems(systemsData);
+renderBlueprints(blueprintsData);
+updateLiveQuote();
