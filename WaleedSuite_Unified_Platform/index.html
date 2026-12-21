@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WaleedSuite — Unified SaaS, Store, ERP & AI Platform demo by Waleed Rajpoot Digital Studio." />
+  <title>WaleedSuite — Unified SaaS, Store, ERP &amp; AI Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <div class="brand">
+        <span class="badge">WR</span>
+        <div>
+          <strong>WaleedSuite</strong>
+          <small>SaaS &bull; Store (16+) &bull; ERP &bull; AI</small>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="saas">SaaS Dashboard</button>
+        <button class="tab" data-view="store">Storefront (16)</button>
+        <button class="tab" data-view="erp">Business ERP</button>
+        <button class="tab" data-view="ai">AI Workflows</button>
+      </nav>
+      <button class="btn btn-accent" id="open-cart-btn">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container main-pad">
+    <section class="hero-strip">
+      <div>
+        <span class="eyebrow">Waleed Rajpoot Digital Studio &bull; All-in-One Demo</span>
+        <h1>One Platform. Four Working Business Modules.</h1>
+        <p>Switch seamlessly between a multi-tenant SaaS dashboard, a 16-product e-commerce store, an ERP ledger, and an AI automation builder.</p>
+      </div>
+      <div class="tenant-box">
+        <label for="tenant-select">Active Workspace</label>
+        <select id="tenant-select">
+          <option value="Lahore Flagship (PKR)">Lahore Flagship (PKR)</option>
+          <option value="Dubai Hub (USD)">Dubai Hub (USD)</option>
+          <option value="Campus Network (ERP)">Campus Network (ERP)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 1. SAAS DASHBOARD -->
+    <section class="view active" id="view-saas">
+      <div class="kpi-grid">
+        <article class="kpi"><span>MRR Run-Rate</span><strong id="kpi-mrr">PKR 1,420,000</strong><small>+14.2% vs last cycle</small></article>
+        <article class="kpi"><span>Active Tenants</span><strong>38</strong><small>RBAC &amp; RLS enabled</small></article>
+        <article class="kpi"><span>Store Catalog</span><strong>16 SKUs</strong><small>15+ ready items loaded</small></article>
+        <article class="kpi"><span>Automation Runs</span><strong id="kpi-ai">4,920</strong><small>99.4% webhook success</small></article>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Telemetry &amp; Revenue Preview</h3>
+          <img src="https://picsum.photos/seed/ws-saas-overview/900/560" alt="SaaS Dashboard Analytics Preview" class="preview-img" loading="lazy" />
+        </div>
+        <div class="panel">
+          <h3>Live Workspace Events</h3>
+          <ul class="feed" id="saas-feed">
+            <li><strong>Order #4092</strong> — AeroMesh Running Shoes dispatched via WhatsApp flow.</li>
+            <li><strong>ERP Invoice #881</strong> — Monthly school fee batch reconciled.</li>
+            <li><strong>AI Agent</strong> — Qualified 12 inbound leads from landing page.</li>
+          </ul>
+          <button class="btn btn-ghost" id="simulate-event-btn">Simulate New Event</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. E-COMMERCE STORE (16 PRODUCTS) -->
+    <section class="view" id="view-store">
+      <div class="toolbar">
+        <div class="chips" id="store-chips">
+          <button class="chip active" data-cat="All">All (16)</button>
+          <button class="chip" data-cat="Electronics">Electronics</button>
+          <button class="chip" data-cat="Apparel">Apparel</button>
+          <button class="chip" data-cat="Footwear">Footwear</button>
+          <button class="chip" data-cat="Accessories">Accessories</button>
+          <button class="chip" data-cat="Home & Living">Home &amp; Living</button>
+          <button class="chip" data-cat="Workspace">Workspace</button>
+        </div>
+        <input id="store-search" type="search" placeholder="Search 16+ products..." />
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- 3. BUSINESS SOFTWARE / ERP -->
+    <section class="view" id="view-erp">
+      <div class="two-col">
+        <div class="panel">
+          <h3>Inventory, Billing &amp; Staff Ledger</h3>
+          <img src="https://picsum.photos/seed/ws-erp-ledger/900/560" alt="ERP Ledger Preview" class="preview-img" loading="lazy" />
+          <form class="erp-form" id="erp-form">
+            <input id="erp-item" type="text" placeholder="Item / Invoice title (e.g. POS Batch #19)" required />
+            <input id="erp-qty" type="number" min="1" value="10" required />
+            <input id="erp-rate" type="number" min="1" value="2500" required />
+            <button class="btn btn-accent" type="submit">Add Entry</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Active Ledger Rows</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Entry</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead>
+              <tbody id="erp-tbody">
+                <tr><td>Campus Challan Batch</td><td>120</td><td>PKR 4,500</td><td>PKR 540,000</td></tr>
+                <tr><td>Warehouse Stock Restock</td><td>45</td><td>PKR 6,200</td><td>PKR 279,000</td></tr>
+                <tr><td>Support Retainer</td><td>3</td><td>PKR 13,000</td><td>PKR 39,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AI WORKFLOWS -->
+    <section class="view" id="view-ai">
+      <div class="panel">
+        <h3>AI Support &amp; Lead Routing Simulator</h3>
+        <div class="ai-row">
+          <select id="ai-preset">
+            <option value="Quote Builder">Auto-Quote Lead Triage</option>
+            <option value="Order Tracker">WhatsApp Order Status Bot</option>
+            <option value="ERP Digest">Daily ERP &amp; Stock Digest</option>
+          </select>
+          <input id="ai-prompt" type="text" placeholder="Enter customer question or workflow..." />
+          <button class="btn btn-accent" id="ai-run">Run Workflow</button>
+        </div>
+        <div class="ai-output" id="ai-output">Ready. Select a workflow preset and click Run Workflow.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Shopping Cart</strong>
+      <button class="btn btn-ghost" id="close-cart-btn">Close</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div>Total: <strong id="cart-total">PKR 0</strong></div>
+      <a class="btn btn-accent" id="cart-wa-btn" target="_blank" rel="noopener">Checkout on WhatsApp</a>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal" id="product-modal-content"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container foot-row">
+      <span><strong>WaleedSuite</strong> by Waleed Rajpoot Digital Studio</span>
+      <span>WhatsApp: +92 309 4686025</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

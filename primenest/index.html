@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeNest — Find Your Dream Home</title>
+<meta name="description" content="Browse premium properties for sale and rent. Find your dream home with PrimeNest.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <i class="fas fa-house-chimney"></i>
+      Prime<span>Nest</span>
+    </a>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#listings">Listings</a>
+      <a href="#agents">Agents</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn"><i class="fas fa-heart"></i></button>
+      <a href="#contact" class="btn-primary">List Property</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="hero-tag">🏡 #1 Property Marketplace</span>
+    <h1>Find your dream<br><em>home today.</em></h1>
+    <p>Browse thousands of verified listings. Buy, sell, or rent with confidence.</p>
+
+    <div class="hero-search">
+      <div class="search-field">
+        <i class="fas fa-location-dot"></i>
+        <input type="text" id="searchLocation" placeholder="City, neighborhood, or ZIP">
+      </div>
+      <div class="search-field">
+        <i class="fas fa-house"></i>
+        <select id="searchType">
+          <option value="all">All Types</option>
+          <option value="house">House</option>
+          <option value="apartment">Apartment</option>
+          <option value="villa">Villa</option>
+          <option value="condo">Condo</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <i class="fas fa-dollar-sign"></i>
+        <select id="searchPrice">
+          <option value="all">Any Price</option>
+          <option value="low">Under $500k</option>
+          <option value="mid">$500k – $1M</option>
+          <option value="high">Over $1M</option>
+        </select>
+      </div>
+      <button class="search-btn" id="searchBtn">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div><strong>12,400+</strong><span>Listings</span></div>
+      <div><strong>3,200+</strong><span>Happy Families</span></div>
+      <div><strong>180+</strong><span>Expert Agents</span></div>
+      <div><strong>4.9★</strong><span>Client Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Listings -->
+<section class="listings container" id="listings">
+  <div class="section-head">
+    <span class="tag">Featured Properties</span>
+    <h2>Handpicked homes for you</h2>
+    <p>Explore our most-loved properties, freshly updated every day.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="house">Houses</button>
+    <button class="chip" data-filter="apartment">Apartments</button>
+    <button class="chip" data-filter="villa">Villas</button>
+    <button class="chip" data-filter="condo">Condos</button>
+  </div>
+
+  <div class="listings-grid" id="listingsGrid"></div>
+</section>
+
+<!-- Why choose us -->
+<section class="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Why PrimeNest</span>
+      <h2>We make home buying simple</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Verified Listings</h3>
+        <p>Every property is inspected and verified before it's listed on our platform.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+        <h3>No Hidden Fees</h3>
+        <p>Transparent pricing — the number you see is the number you pay. Zero surprises.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+        <h3>Expert Agents</h3>
+        <p>Work with local specialists who know your neighborhood inside and out.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Fast Closings</h3>
+        <p>Our streamlined process closes deals in as little as 14 days — no delays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agents -->
+<section class="agents container" id="agents">
+  <div class="section-head">
+    <span class="tag">Meet the team</span>
+    <h2>Trusted local experts</h2>
+    <p>Our agents have closed 10,000+ deals across the country.</p>
+  </div>
+  <div class="agents-grid">
+    <div class="agent-card">
+      <div class="agent-img">
+        <img src="https://picsum.photos/seed/agent1/400/500" alt="Sarah Johnson">
+      </div>
+      <div class="agent-info">
+        <h3>Sarah Johnson</h3>
+        <span>Senior Agent · New York</span>
+        <div class="agent-stats"><span>142 listings</span><span>4.9★</span></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-img">
+        <img src="https://picsum.photos/seed/agent2/400/500" alt="Michael Chen">
+      </div>
+      <div class="agent-info">
+        <h3>Michael Chen</h3>
+        <span>Luxury Specialist · LA</span>
+        <div class="agent-stats"><span>98 listings</span><span>5.0★</span></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-img">
+        <img src="https://picsum.photos/seed/agent3/400/500" alt="Aisha Patel">
+      </div>
+      <div class="agent-info">
+        <h3>Aisha Patel</h3>
+        <span>Residential Expert · Miami</span>
+        <div class="agent-stats"><span>203 listings</span><span>4.8★</span></div>
+      </div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-img">
+        <img src="https://picsum.photos/seed/agent4/400/500" alt="David Martinez">
+      </div>
+      <div class="agent-info">
+        <h3>David Martinez</h3>
+        <span>Commercial Agent · Chicago</span>
+        <div class="agent-stats"><span>76 listings</span><span>4.9★</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-image">
+      <img src="https://picsum.photos/seed/house-about/900/1000" alt="Modern home">
+    </div>
+    <div class="about-content">
+      <span class="tag">About PrimeNest</span>
+      <h2>More than 10 years of helping people find home.</h2>
+      <p>Since 2014, PrimeNest has helped over 3,200 families find their perfect place to call home. We combine cutting-edge technology with local expertise to make the buying, selling, and renting process simple and stress-free.</p>
+      <p>Whether you're a first-time buyer, an experienced investor, or looking for your forever home — our team is here to guide you every step of the way.</p>
+      <div class="about-points">
+        <div><i class="fas fa-check"></i> 100% verified listings</div>
+        <div><i class="fas fa-check"></i> No upfront fees</div>
+        <div><i class="fas fa-check"></i> 24/7 customer support</div>
+        <div><i class="fas fa-check"></i> Money-back guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials container">
+  <div class="section-head">
+    <span class="tag">Testimonials</span>
+    <h2>What our clients say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p>"PrimeNest made our first home purchase completely stress-free. Our agent walked us through every step, and we closed in just 18 days!"</p>
+      <div class="testimonial-author">
+        <img src="https://picsum.photos/seed/test1/80/80" alt="Emily R.">
+        <div>
+          <strong>Emily Rodriguez</strong>
+          <span>First-time buyer · Austin</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p>"I sold my apartment in 5 days for above asking price. The professional photos and staging advice were worth their weight in gold."</p>
+      <div class="testimonial-author">
+        <img src="https://picsum.photos/seed/test2/80/80" alt="James K.">
+        <div>
+          <strong>James Kim</strong>
+          <span>Seller · San Francisco</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p>"The team went above and beyond. They helped me find a home that fit my budget and had every feature on my wishlist. Highly recommend!"</p>
+      <div class="testimonial-author">
+        <img src="https://picsum.photos/seed/test3/80/80" alt="Priya S.">
+        <div>
+          <strong>Priya Sharma</strong>
+          <span>Renter · Seattle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to find your dream home?</h2>
+      <p>Talk to a local expert today. It's free, and there's zero obligation.</p>
+    </div>
+    <a href="#contact" class="btn-primary btn-large">Get Started Free</a>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact container" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="tag">Get in touch</span>
+      <h2>Let's find your perfect place</h2>
+      <p>Fill out the form and one of our agents will reach out within 24 hours.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <strong>Call us</strong>
+            <span>+1 (555) 123-4567</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <strong>Email</strong>
+            <span>hello@primenest.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <strong>Office</strong>
+            <span>123 Main St, New York, NY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" required placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" required placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" required placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" placeholder="+1 (555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label>What are you looking for?</label>
+        <select>
+          <option>Buying a home</option>
+          <option>Selling a home</option>
+          <option>Renting</option>
+          <option>Investment property</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell us about your dream home..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Property Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="propertyModal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo"><i class="fas fa-house-chimney"></i> Prime<span>Nest</span></a>
+      <p>Your trusted partner in finding the perfect home since 2014.</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div><h4>Explore</h4><a href="#">Buy</a><a href="#">Rent</a><a href="#">Sell</a><a href="#">New Listings</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Agents</a><a href="#">Careers</a><a href="#">Press</a></div>
+    <div><h4>Support</h4><a href="#">Contact</a><a href="#">FAQ</a><a href="#">Terms</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="container copyright">© 2025 PrimeNest. All rights reserved.</div>
+</footer>
+
+<script src="script.js"></script>
+<script src="site-footer.js"></script>
+</body>
+</html>

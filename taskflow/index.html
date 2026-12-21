@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — Project Management</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+      <span>TaskFlow</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active">Board</a>
+      <a href="#" class="nav-link">List</a>
+      <a href="#" class="nav-link">Calendar</a>
+      <a href="#" class="nav-link">Reports</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search tasks...">
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">
+      <i class="fas fa-moon"></i>
+    </button>
+    <button class="btn-primary" id="newTaskBtn">
+      <i class="fas fa-plus"></i> New Task
+    </button>
+  </div>
+</header>
+
+<main class="main">
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="fas fa-list-check"></i></div>
+      <div>
+        <div class="stat-value" id="totalTasks">0</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="fas fa-circle-check"></i></div>
+      <div>
+        <div class="stat-value" id="doneTasks">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange"><i class="fas fa-spinner"></i></div>
+      <div>
+        <div class="stat-value" id="progressTasks">0</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon red"><i class="fas fa-clock"></i></div>
+      <div>
+        <div class="stat-value" id="overdueTasks">0</div>
+        <div class="stat-label">Overdue</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress bar -->
+  <section class="progress-section">
+    <div class="progress-head">
+      <h3>Overall Progress</h3>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="high">High Priority</button>
+      <button class="filter-btn" data-filter="medium">Medium</button>
+      <button class="filter-btn" data-filter="low">Low</button>
+    </div>
+  </section>
+
+  <!-- Kanban Board -->
+  <section class="board" id="board">
+    <div class="column" data-status="todo">
+      <div class="column-head">
+        <div class="column-title">
+          <span class="col-dot blue"></span>
+          <h3>To Do</h3>
+          <span class="col-count" data-count="todo">0</span>
+        </div>
+        <button class="col-add" data-add="todo"><i class="fas fa-plus"></i></button>
+      </div>
+      <div class="column-body" data-drop="todo"></div>
+    </div>
+
+    <div class="column" data-status="progress">
+      <div class="column-head">
+        <div class="column-title">
+          <span class="col-dot orange"></span>
+          <h3>In Progress</h3>
+          <span class="col-count" data-count="progress">0</span>
+        </div>
+        <button class="col-add" data-add="progress"><i class="fas fa-plus"></i></button>
+      </div>
+      <div class="column-body" data-drop="progress"></div>
+    </div>
+
+    <div class="column" data-status="done">
+      <div class="column-head">
+        <div class="column-title">
+          <span class="col-dot green"></span>
+          <h3>Done</h3>
+          <span class="col-count" data-count="done">0</span>
+        </div>
+        <button class="col-add" data-add="done"><i class="fas fa-plus"></i></button>
+      </div>
+      <div class="column-body" data-drop="done"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Task Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">New Task</h2>
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+    </div>
+    <form class="modal-body" id="taskForm">
+      <input type="hidden" id="taskId">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="taskTitle" placeholder="What needs to be done?" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="taskDesc" rows="3" placeholder="Add details..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="taskStatus">
+            <option value="todo">To Do</option>
+            <option value="progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" id="taskDue">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Save Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="site-footer.js"></script>
+</body>
+</html>

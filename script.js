@@ -1,423 +1,576 @@
-/* =========================================================
-   WALEED RAJPOOT DIGITAL STUDIO — INTERACTIVE LOGIC
-   ========================================================= */
+(function () {
+    "use strict";
 
-const WALEED_WHATSAPP = "923094686025";
+    const WHATSAPP_NUMBER = "923094686025";
 
-// 1. LIVE WORKING PROJECTS (connected to existing repository folders)
-const systemsData = [
-    {
-        title: "OmniText & Media Studio",
-        category: "tools",
-        folder: "OmniText_Media_Studio",
-        desc: "Browser-based utility suite with text tools, OCR image reading, QR code generator, and media helpers.",
-        tags: ["Utility Tools", "AI OCR", "QR Generator", "Fast"]
-    },
-    {
-        title: "DevCalc Utility Engine",
-        category: "tools",
-        folder: "DevCalc_Utility_Engine",
-        desc: "Everyday developer and business calculators: password generator, currency converter, age calculator, and JSON formatter.",
-        tags: ["Calculators", "Password Tool", "Currency FX", "JSON"]
-    },
-    {
-        title: "ShopEase Online Store",
-        category: "ecommerce",
-        folder: "Ecommerce_Project",
-        desc: "E-commerce storefront with slide-over cart, category filters, countdown offers, and product reviews.",
-        tags: ["E-Commerce", "Cart Drawer", "Filters", "Responsive"]
-    },
-    {
-        title: "Vogue Fashion Boutique",
-        category: "ecommerce",
-        folder: "Fashan web project",
-        desc: "Modern fashion store layout with clean product grids, quick-add flow, and mobile-friendly shopping.",
-        tags: ["Fashion Store", "Lookbook", "Mobile Ready"]
-    },
-    {
-        title: "Nexa B2B SaaS Platform",
-        category: "saas",
-        folder: "Nexa web Project",
-        desc: "Dark-theme software and agency website featuring structured pricing tiers and clear inquiry flows.",
-        tags: ["SaaS UI", "B2B", "Pricing Tiers"]
-    },
-    {
-        title: "Gourmet Bistro Restaurant",
-        category: "hospitality",
-        folder: "Resturant web project",
-        desc: "Restaurant website with categorized menus, highlights, and a clean table booking experience.",
-        tags: ["Restaurant", "Digital Menu", "Booking"]
-    },
-    {
-        title: "Developer Portfolio Lab",
-        category: "portfolio",
-        folder: "My Portfolio",
-        desc: "Personal developer portfolio showcasing skills, projects, and technical experience.",
-        tags: ["Portfolio", "Clean UI", "Responsive"]
-    },
-    {
-        title: "Living Digital Universe (3D)",
-        category: "portfolio",
-        folder: "Portfolio",
-        desc: "Interactive 3D creative portfolio demonstrating spatial layouts and visual web engineering.",
-        tags: ["3D Design", "Interactive", "Creative"]
-    }
-];
+    const RATES = {
+        bug_minor: { label: "Small Bug Fix", usd: 15, pkr: 4000 },
+        bug_deep: { label: "Major Bug / Broken System", usd: 50, pkr: 9000 },
+        landing: { label: "Landing Page", usd: 100, pkr: 17000 },
+        business: { label: "Business Website", usd: 220, pkr: 35000 },
+        ecommerce: { label: "E-Commerce Store", usd: 450, pkr: 60000 },
+        software: { label: "Business Software", usd: 600, pkr: 100000 },
+        saas: { label: "SaaS MVP", usd: 1200, pkr: 200000 },
+        ai_bot: { label: "AI Chatbot", usd: 200, pkr: 30000 },
+        ai_agent: { label: "AI Agent / Automation", usd: 300, pkr: 50000 }
+    };
 
-// 2. DESIGN GALLERY (Pics/1.jpg to Pics/44.jpg)
-const blueprintsData = [
-    // AI & SaaS
-    { title: "Cognitive AI Agent Platform", cat: "saas", img: "Pics/1.jpg" },
-    { title: "CyberWatch Cloud Security", cat: "saas", img: "Pics/2.jpg" },
-    { title: "DevFlow Analytics Dashboard", cat: "saas", img: "Pics/3.jpg" },
-    { title: "Synthesia Voice AI Console", cat: "saas", img: "Pics/4.jpg" },
-    { title: "HyperScale Cluster Hub", cat: "saas", img: "Pics/5.jpg" },
-    { title: "TaskGrid Sprint Manager", cat: "saas", img: "Pics/6.jpg" },
-    { title: "BioSync Health Portal", cat: "saas", img: "Pics/7.jpg" },
-    { title: "CryptoLedger Trading Desk", cat: "saas", img: "Pics/8.jpg" },
-    { title: "Vortex Data Pipeline", cat: "saas", img: "Pics/9.jpg" },
-    { title: "OmniCRM Customer Manager", cat: "saas", img: "Pics/10.jpg" },
-    { title: "NexusPay Billing Gateway", cat: "saas", img: "Pics/11.jpg" },
-    // E-Commerce
-    { title: "Velvet Luxe Fashion Store", cat: "ecom", img: "Pics/12.jpg" },
-    { title: "AeroSprint Sneaker Store", cat: "ecom", img: "Pics/13.jpg" },
-    { title: "Nordic Furniture Studio", cat: "ecom", img: "Pics/14.jpg" },
-    { title: "Geneva Chrono Watch Store", cat: "ecom", img: "Pics/15.jpg" },
-    { title: "PureBotanics Skincare", cat: "ecom", img: "Pics/16.jpg" },
-    { title: "VoltRide Electric Bikes", cat: "ecom", img: "Pics/17.jpg" },
-    { title: "Solitaire Diamond Boutique", cat: "ecom", img: "Pics/18.jpg" },
-    { title: "BrewArtisan Coffee Store", cat: "ecom", img: "Pics/19.jpg" },
-    { title: "Acoustix Audio Gear", cat: "ecom", img: "Pics/20.jpg" },
-    { title: "UrbanEdge Streetwear", cat: "ecom", img: "Pics/21.jpg" },
-    { title: "Vanguard Outdoor Gear", cat: "ecom", img: "Pics/22.jpg" },
-    // Business & Agency
-    { title: "Apex Horizon Advisory", cat: "agency", img: "Pics/23.jpg" },
-    { title: "Atelier Vanguard Architecture", cat: "agency", img: "Pics/24.jpg" },
-    { title: "Blackstone Capital Fund", cat: "agency", img: "Pics/25.jpg" },
-    { title: "Sterling Legal Counsel", cat: "agency", img: "Pics/26.jpg" },
-    { title: "Belgravia Real Estate", cat: "agency", img: "Pics/27.jpg" },
-    { title: "PulseMedia Growth Agency", cat: "agency", img: "Pics/28.jpg" },
-    { title: "Polaris Logistics", cat: "agency", img: "Pics/29.jpg" },
-    { title: "Helios Solar Energy", cat: "agency", img: "Pics/30.jpg" },
-    { title: "McKinley Consulting", cat: "agency", img: "Pics/31.jpg" },
-    { title: "CyberSec Defense Lab", cat: "agency", img: "Pics/32.jpg" },
-    { title: "Krypton Web3 Foundation", cat: "agency", img: "Pics/33.jpg" },
-    // Local & Specialty
-    { title: "PrimeDry Steakhouse", cat: "services", img: "Pics/34.jpg" },
-    { title: "Ginza Omakase Dining", cat: "services", img: "Pics/35.jpg" },
-    { title: "Trattoria Romana Pizza", cat: "services", img: "Pics/36.jpg" },
-    { title: "Kyoto Zen Matcha Lounge", cat: "services", img: "Pics/37.jpg" },
-    { title: "IronDistrict Taproom", cat: "services", img: "Pics/38.jpg" },
-    { title: "Le Croissant Bakery", cat: "services", img: "Pics/39.jpg" },
-    { title: "Aura Dental Clinic", cat: "services", img: "Pics/40.jpg" },
-    { title: "Silverstone Car Hire", cat: "services", img: "Pics/41.jpg" },
-    { title: "Azure Coast Resort", cat: "services", img: "Pics/42.jpg" },
-    { title: "Horizon Yacht Charter", cat: "services", img: "Pics/43.jpg" },
-    { title: "Equinox Fitness Club", cat: "services", img: "Pics/44.jpg" }
-];
+    const ADDONS = [
+        { id: "mod-ai", label: "AI Integration", usd: 50, pkr: 14000 },
+        { id: "mod-wa", label: "WhatsApp Lead/Order Flow", usd: 15, pkr: 4000 },
+        { id: "mod-cart", label: "Cart & Filters", usd: 30, pkr: 8500 },
+        { id: "mod-speed", label: "Speed Optimization", usd: 20, pkr: 5500 },
+        { id: "mod-theme", label: "Dark / Light Mode", usd: 15, pkr: 4000 },
+        { id: "mod-seo", label: "Basic Technical SEO", usd: 25, pkr: 7000 }
+    ];
 
-/* Helpers */
-function openWhatsApp(rawText) {
-    const encoded = encodeURIComponent(rawText);
-    window.open(`https://wa.me/${WALEED_WHATSAPP}?text=${encoded}`, "_blank", "noopener");
-}
+    const SYSTEMS = [
+        { id: "sys-01", title: "PulseMetrics", cat: "saas", featured: true, baseLikes: 9480, desc: "SaaS analytics dashboard with KPI telemetry, workspace filters, and conversion tracking.", tags: ["SaaS", "Analytics", "KPIs"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/PulseMetrics/" },
+        { id: "sys-02", title: "LuxeThread", cat: "ecommerce", baseLikes: 8740, desc: "Fashion and apparel e-commerce storefront with lookbook cards and cart handoff.", tags: ["E-Commerce", "Fashion", "Cart"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/LuxeThread/" },
+        { id: "sys-03", title: "TaskFlow", cat: "saas", baseLikes: 7620, desc: "Project management SaaS workspace for sprints, milestones, and team delivery.", tags: ["SaaS", "PM Tool", "Workflow"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/TaskFlow/" },
+        { id: "sys-04", title: "PrimeNest", cat: "portfolio", baseLikes: 6890, desc: "Real estate marketplace with property listings, filters, and inquiry actions.", tags: ["Real Estate", "Listings", "Search"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/PrimeNest/" },
+        { id: "sys-05", title: "WaleedSuite Unified Platform", cat: "saas", baseLikes: 11250, desc: "All-in-one suite combining SaaS analytics, 16+ store items, ERP ledger, and AI flows.", tags: ["Unified Suite", "ERP", "Store + AI"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/WaleedSuite_Unified_Platform/" },
+        { id: "sys-06", title: "OmniText Media Studio", cat: "tools", baseLikes: 5340, desc: "Browser-based OCR, QR generation, text sanitization, and Base64 utilities.", tags: ["OCR", "QR", "Utilities"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/OmniText_Media_Studio/" },
+        { id: "sys-07", title: "DevCalc Utility Engine", cat: "tools", baseLikes: 5690, desc: "Developer calculators, currency helpers, JSON validation, and everyday utilities.", tags: ["Calculators", "FX", "JSON"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/DevCalc_Utility_Engine/" },
+        { id: "sys-08", title: "ShopEase E-Commerce", cat: "ecommerce", baseLikes: 6120, desc: "Storefront flow with product filtering, cart drawer, and WhatsApp order handoff.", tags: ["Storefront", "Cart", "Filters"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/Ecommerce_Project/" },
+        { id: "sys-09", title: "Vogue Fashion Boutique", cat: "ecommerce", baseLikes: 6480, desc: "Editorial lookbook and responsive shopping experience for apparel brands.", tags: ["Lookbook", "Responsive", "Retail"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/Fashan%20web%20project/" },
+        { id: "sys-10", title: "Nexa B2B SaaS Platform", cat: "saas", baseLikes: 7180, desc: "SaaS landing and pricing architecture designed for software conversions.", tags: ["SaaS", "Landing", "Pricing"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/Nexa%20web%20Project/" },
+        { id: "sys-11", title: "Gourmet Bistro", cat: "hospitality", baseLikes: 5870, desc: "Restaurant showcase with structured menus, highlights, and booking calls.", tags: ["Hospitality", "Menus", "Booking"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/Resturant%20web%20project/" },
+        { id: "sys-12", title: "Developer Portfolio Lab", cat: "portfolio", baseLikes: 5190, desc: "Case breakdown and deliverables layout for engineering work.", tags: ["Portfolio", "Case Study", "UI"], url: "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/My%20Portfolio/" },
+        { id: "sys-13", title: "Living Digital Universe", cat: "portfolio", baseLikes: 10310, desc: "Interactive 3D portfolio and creative engineering showcase.", tags: ["3D", "WebGL", "Interactive"], url: "https://waleedrajpootcode.github.io/living-digital-universe/" }
+    ];
 
-function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-}
-
-/* =========================================================
-   RENDER LIVE PROJECTS
-   ========================================================= */
-const systemsGrid = document.getElementById("systems-grid");
-
-function renderLiveSystems(data) {
-    systemsGrid.innerHTML = "";
-    if (!data.length) {
-        systemsGrid.innerHTML = `<p class="empty-state">No projects matched your search. Try another keyword.</p>`;
-        return;
-    }
-    data.forEach(sys => {
-        const safeUrl = encodeURI(`./${sys.folder}/index.html`);
-        const safeTitle = escapeHtml(sys.title);
-        const card = document.createElement("article");
-        card.className = "system-card";
-        card.innerHTML = `
-            <div>
-                <div class="sys-header">
-                    <span class="sys-cat">${escapeHtml(sys.category)}</span>
-                    <span class="sys-live">LIVE DEMO</span>
-                </div>
-                <h3>${safeTitle}</h3>
-                <p>${escapeHtml(sys.desc)}</p>
-                <div class="tag-box">
-                    ${sys.tags.map(t => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}
-                </div>
-            </div>
-            <div class="card-actions">
-                <button class="btn btn-primary" data-preview="${safeUrl}" data-title="${safeTitle}">
-                    <i class="fa-solid fa-play"></i> Preview
-                </button>
-                <a href="${safeUrl}" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
-                </a>
-            </div>
-        `;
-        card.querySelector("[data-preview]").addEventListener("click", () => launchSandbox(safeUrl, sys.title));
-        systemsGrid.appendChild(card);
+    const GALLERY = Array.from({ length: 44 }, (_, idx) => {
+        const num = idx + 1;
+        let group = "services";
+        let label = "Local & Specialty";
+        if (num <= 11) { group = "saas"; label = "AI & SaaS"; }
+        else if (num <= 22) { group = "ecom"; label = "E-Commerce"; }
+        else if (num <= 33) { group = "agency"; label = "Business & Agency"; }
+        return { num, group, label, title: `Blueprint #${num}`, src: `Pics/${num}.jpg` };
     });
-}
 
-const sysPills = document.querySelectorAll("#system-pills .pill");
-sysPills.forEach(pill => {
-    pill.addEventListener("click", () => {
-        sysPills.forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        const cat = pill.dataset.cat;
-        renderLiveSystems(cat === "all" ? systemsData : systemsData.filter(s => s.category === cat));
-    });
-});
+    /* =========================================================
+       LIKES SYSTEM — Global Counter + 5k+ Base + Local Fallback
+       ========================================================= */
+    const LIKE_STORAGE_KEY = "wr_studio_likes_v3";
+    const LIKE_API_NAMESPACE = "waleedrajpoot-suite";
+    const LIKE_API_BASE = "https://api.counterapi.dev/v1";
+    const LIKE_API_TIMEOUT = 3000;
+    const MIN_LIKES_FLOOR = 5000;
 
-document.getElementById("system-query").addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    renderLiveSystems(systemsData.filter(s =>
-        s.title.toLowerCase().includes(q) ||
-        s.desc.toLowerCase().includes(q) ||
-        s.category.toLowerCase().includes(q) ||
-        s.tags.some(t => t.toLowerCase().includes(q))
-    ));
-});
-
-/* =========================================================
-   RENDER DESIGN GALLERY
-   ========================================================= */
-const galleryGrid = document.getElementById("gallery-grid");
-
-function renderBlueprints(data) {
-    galleryGrid.innerHTML = "";
-    data.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "gallery-card";
-        card.addEventListener("click", () => openLightbox(item.img, item.title));
-        card.innerHTML = `
-            <img class="gallery-thumb" src="${item.img}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80';">
-            <div class="gallery-info">
-                <span>${escapeHtml(item.cat.toUpperCase())}</span>
-                <h4>${escapeHtml(item.title)}</h4>
-            </div>
-        `;
-        galleryGrid.appendChild(card);
-    });
-}
-
-const gTabs = document.querySelectorAll("#gallery-tabs .g-tab");
-gTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        gTabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const f = tab.dataset.filter;
-        renderBlueprints(f === "all" ? blueprintsData : blueprintsData.filter(b => b.cat === f));
-    });
-});
-
-/* =========================================================
-   LIGHTBOX MODAL
-   ========================================================= */
-const lbModal = document.getElementById("lightbox-modal");
-const lbImg = document.getElementById("lightbox-img");
-const lbCap = document.getElementById("lightbox-caption");
-const lbWa = document.getElementById("lightbox-wa");
-
-function openLightbox(src, title) {
-    lbImg.src = src;
-    lbCap.textContent = title;
-    const msg = encodeURIComponent(`Hello Waleed Rajpoot, I like the "${title}" design from your gallery and would like to discuss something similar.`);
-    lbWa.href = `https://wa.me/${WALEED_WHATSAPP}?text=${msg}`;
-    lbModal.classList.add("active");
-    document.body.style.overflow = "hidden";
-}
-
-function closeLightbox() {
-    lbModal.classList.remove("active");
-    document.body.style.overflow = "";
-}
-
-/* =========================================================
-   MULTI-DEVICE SANDBOX PREVIEW
-   ========================================================= */
-const sbModal = document.getElementById("sandbox-modal");
-const sbFrame = document.getElementById("sb-frame");
-const sbShell = document.getElementById("sandbox-shell");
-const sbViewport = document.getElementById("sb-viewport");
-const sbUrl = document.getElementById("sb-url");
-const sbExt = document.getElementById("sb-ext");
-
-function launchSandbox(url, title) {
-    sbFrame.src = url;
-    sbUrl.textContent = title || url;
-    sbExt.href = url;
-    sbModal.classList.add("active");
-    sbModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-}
-
-function closeSandbox() {
-    sbModal.classList.remove("active");
-    sbModal.setAttribute("aria-hidden", "true");
-    sbFrame.src = "";
-    document.body.style.overflow = "";
-}
-
-document.getElementById("sb-close").onclick = closeSandbox;
-document.getElementById("sandbox-backdrop").onclick = closeSandbox;
-document.getElementById("sb-reload").onclick = () => { if (sbFrame.src) sbFrame.src = sbFrame.src; };
-document.getElementById("sb-max").onclick = () => sbShell.classList.toggle("fullscreen");
-
-document.querySelectorAll(".sb-dev-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".sb-dev-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        sbViewport.className = `sandbox-viewport ${btn.dataset.dev}`;
-    });
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        if (lbModal.classList.contains("active")) closeLightbox();
-        if (sbModal.classList.contains("active")) closeSandbox();
-    }
-});
-
-/* =========================================================
-   PRICING & MONTHLY CARE WHATSAPP ACTIONS
-   ========================================================= */
-function orderPackage(pkgName, usdPrice, pkrPrice) {
-    const msg =
-`Hello Waleed Rajpoot,
-
-I would like to discuss the *${pkgName}* service:
-- Starting Price: PKR ${pkrPrice.toLocaleString()} ($${usdPrice} USD)
-
-Please let me know how we can get started.`;
-    openWhatsApp(msg);
-}
-
-function orderCustom() {
-    const msg =
-`Hello Waleed Rajpoot,
-
-I have a custom project / product idea and would like to discuss the requirements and quote with you.`;
-    openWhatsApp(msg);
-}
-
-function orderCarePlan(planName, usdPrice, pkrPrice, testingInfo) {
-    const msg =
-`Hello Waleed Rajpoot,
-
-I am interested in the *${planName}* (minimum 3 months):
-- Price: PKR ${pkrPrice.toLocaleString()}/month ($${usdPrice}/month)
-- Includes: ${testingInfo} + minor bug fixes
-
-Please share the next steps to start.`;
-    openWhatsApp(msg);
-}
-
-/* =========================================================
-   INTERACTIVE COST ESTIMATOR (EXACT UPDATED RATES)
-   ========================================================= */
-const BASE_PRICES = {
-    bug_minor: { usd: 15, pkr: 4000 },
-    bug_deep:  { usd: 50, pkr: 9000 },
-    landing:   { usd: 100, pkr: 17000 },
-    business:  { usd: 220, pkr: 35000 },
-    ecommerce: { usd: 450, pkr: 60000 },
-    software:  { usd: 600, pkr: 100000 },
-    saas:      { usd: 1200, pkr: 200000 },
-    ai_bot:    { usd: 200, pkr: 30000 },
-    ai_agent:  { usd: 300, pkr: 50000 }
-};
-
-let totalQuoteUSD = 100;
-let totalQuotePKR = 17000;
-
-function updateLiveQuote() {
-    const select = document.getElementById("calc-category");
-    const base = BASE_PRICES[select.value] || BASE_PRICES.landing;
-
-    let addonsUSD = 0;
-    let addonsPKR = 0;
-
-    if (document.getElementById("mod-ai").checked)    { addonsUSD += 50; addonsPKR += 14000; }
-    if (document.getElementById("mod-wa").checked)    { addonsUSD += 15; addonsPKR += 4000; }
-    if (document.getElementById("mod-cart").checked)  { addonsUSD += 30; addonsPKR += 8500; }
-    if (document.getElementById("mod-speed").checked) { addonsUSD += 20; addonsPKR += 5500; }
-    if (document.getElementById("mod-theme").checked) { addonsUSD += 15; addonsPKR += 4000; }
-    if (document.getElementById("mod-seo").checked)   { addonsUSD += 25; addonsPKR += 7000; }
-
-    totalQuoteUSD = base.usd + addonsUSD;
-    totalQuotePKR = base.pkr + addonsPKR;
-
-    document.getElementById("quote-usd").innerText = `$${totalQuoteUSD.toLocaleString()} USD`;
-    document.getElementById("quote-pkr").innerText = `(~ PKR ${totalQuotePKR.toLocaleString()})`;
-}
-
-function dispatchQuoteToWhatsApp() {
-    const select = document.getElementById("calc-category");
-    const objName = select.options[select.selectedIndex].text;
-
-    const addons = [];
-    if (document.getElementById("mod-ai").checked)    addons.push("AI Integration");
-    if (document.getElementById("mod-wa").checked)    addons.push("WhatsApp Lead/Order Flow");
-    if (document.getElementById("mod-cart").checked)  addons.push("Cart & Filters");
-    if (document.getElementById("mod-speed").checked) addons.push("Speed Optimization");
-    if (document.getElementById("mod-theme").checked) addons.push("Dark / Light Mode");
-    if (document.getElementById("mod-seo").checked)   addons.push("Basic Technical SEO");
-
-    const msg =
-`Hello Waleed Rajpoot,
-
-I used the Cost Estimator on your website:
-- Service: ${objName}
-- Add-ons: ${addons.length ? addons.join(", ") : "None"}
-- Estimated Total: PKR ${totalQuotePKR.toLocaleString()} ($${totalQuoteUSD.toLocaleString()} USD)
-
-I would like to discuss this project with you.`;
-    openWhatsApp(msg);
-}
-
-/* =========================================================
-   CONTACT FORM DISPATCH
-   ========================================================= */
-function handleFormDispatch(e) {
-    e.preventDefault();
-    const name = document.getElementById("c-name").value.trim();
-    const contact = document.getElementById("c-contact").value.trim();
-    const service = document.getElementById("c-service").value;
-    const notes = document.getElementById("c-message").value.trim();
-
-    if (!name || !contact || !notes) {
-        alert("Please fill out all required fields.");
-        return;
+    function loadLikesState() {
+        try {
+            const raw = localStorage.getItem(LIKE_STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (_) { return {}; }
     }
 
-    const msg =
-`Hello Waleed Rajpoot,
+    function saveLikesState(state) {
+        try { localStorage.setItem(LIKE_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
 
-*New Inquiry from Your Website:*
-- Name: ${name}
-- Contact: ${contact}
-- Service: ${service}
-- Details: ${notes}
+    function getLikeState(key) {
+        const st = loadLikesState();
+        const entry = st[key] || {};
+        return {
+            liked: Boolean(entry.liked),
+            cached: typeof entry.cached === "number" ? entry.cached : null
+        };
+    }
 
-Please reply when available.`;
-    openWhatsApp(msg);
-}
+    function setLikeState(key, liked, cached) {
+        const st = loadLikesState();
+        st[key] = { liked: Boolean(liked), cached: typeof cached === "number" ? cached : null };
+        saveLikesState(st);
+    }
 
-/* =========================================================
-   INITIALIZE
-   ========================================================= */
-renderLiveSystems(systemsData);
-renderBlueprints(blueprintsData);
-updateLiveQuote();
+    async function fetchGlobalLikeCount(key) {
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), LIKE_API_TIMEOUT);
+            const r = await fetch(`${LIKE_API_BASE}/${LIKE_API_NAMESPACE}/${key}`, {
+                signal: ctrl.signal,
+                cache: "no-store"
+            });
+            clearTimeout(timer);
+            if (!r.ok) return null;
+            const d = await r.json();
+            return typeof d.count === "number" ? d.count : null;
+        } catch (_) { return null; }
+    }
+
+    async function bumpGlobalLikeCount(key, direction) {
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), LIKE_API_TIMEOUT);
+            const suffix = direction === "down" ? "/down" : "/up";
+            const r = await fetch(`${LIKE_API_BASE}/${LIKE_API_NAMESPACE}/${key}${suffix}`, {
+                signal: ctrl.signal,
+                cache: "no-store"
+            });
+            clearTimeout(timer);
+            if (!r.ok) return null;
+            const d = await r.json();
+            return typeof d.count === "number" ? d.count : null;
+        } catch (_) { return null; }
+    }
+
+    function formatCompactLikes(count) {
+        const n = Math.max(0, Number(count) || 0);
+        if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+        return String(n);
+    }
+
+    function renderLikeButton(btn, total, liked) {
+        btn.className = liked ? "btn btn-sm btn-like liked" : "btn btn-sm btn-like";
+        btn.setAttribute("aria-pressed", String(liked));
+        btn.title = `Likes: ${total.toLocaleString()}`;
+        btn.textContent = `♥ ${formatCompactLikes(total)}`;
+    }
+
+    function bindLikeButton(btn, key, baseCount) {
+        const base = Math.max(MIN_LIKES_FLOOR, Number(baseCount) || MIN_LIKES_FLOOR);
+        const state = getLikeState(key);
+
+        // Instant render from cache
+        const initialTotal = state.cached != null ? state.cached : base;
+        renderLikeButton(btn, initialTotal, state.liked);
+
+        // Background sync with global API
+        fetchGlobalLikeCount(key).then((globalCount) => {
+            if (globalCount === null) return;
+            const total = base + Math.max(0, globalCount);
+            setLikeState(key, state.liked, total);
+            renderLikeButton(btn, total, state.liked);
+        });
+
+        // Click handler
+        btn.addEventListener("click", async (ev) => {
+            ev.stopPropagation();
+            const cur = getLikeState(key);
+            const wasLiked = cur.liked;
+            const newLiked = !wasLiked;
+            const curTotal = cur.cached != null ? cur.cached : base;
+            const optimisticTotal = Math.max(base, curTotal + (newLiked ? 1 : -1));
+
+            // Optimistic UI
+            renderLikeButton(btn, optimisticTotal, newLiked);
+            setLikeState(key, newLiked, optimisticTotal);
+
+            // Sync with API
+            const apiCount = await bumpGlobalLikeCount(key, newLiked ? "up" : "down");
+            if (apiCount === null) return;
+
+            const finalTotal = base + Math.max(0, apiCount);
+            setLikeState(key, newLiked, finalTotal);
+            renderLikeButton(btn, finalTotal, newLiked);
+        });
+    }
+
+    /* =========================================================
+       UTILITIES
+       ========================================================= */
+    function sanitizeText(value, maxLen) {
+        if (typeof value !== "string") return "";
+        return value.replace(/[\u0000-\u001F\u007F<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLen || 300);
+    }
+
+    function openWhatsApp(text) {
+        const safeText = sanitizeText(text, 1500);
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(safeText)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    window.orderPackage = function (name, usd, pkr) {
+        openWhatsApp(`Hello Waleed Rajpoot, I would like to book/order: ${sanitizeText(name, 80)} (PKR ${Number(pkr).toLocaleString()} / $${Number(usd)}).`);
+    };
+
+    window.orderCustom = function () {
+        openWhatsApp("Hello Waleed Rajpoot, I have a custom project / product idea and would like to discuss scope and quote.");
+    };
+
+    window.orderCarePlan = function (plan, usd, pkr, cadence) {
+        openWhatsApp(`Hello Waleed Rajpoot, I want to start the ${sanitizeText(plan, 80)} (PKR ${Number(pkr).toLocaleString()} / $${Number(usd)} per month, min 3 months, ${sanitizeText(cadence, 80)}).`);
+    };
+
+    /* =========================================================
+       QUOTE CALCULATOR
+       ========================================================= */
+    function computeQuote() {
+        const sel = document.getElementById("calc-category");
+        const key = sel && Object.prototype.hasOwnProperty.call(RATES, sel.value) ? sel.value : "landing";
+        const base = RATES[key];
+        let usd = base.usd;
+        let pkr = base.pkr;
+        const selectedAddons = [];
+        ADDONS.forEach((addon) => {
+            const el = document.getElementById(addon.id);
+            if (el && el.checked) {
+                usd += addon.usd;
+                pkr += addon.pkr;
+                selectedAddons.push(addon.label);
+            }
+        });
+        return { base, usd, pkr, selectedAddons };
+    }
+
+    window.updateLiveQuote = function () {
+        const q = computeQuote();
+        const usdEl = document.getElementById("quote-usd");
+        const pkrEl = document.getElementById("quote-pkr");
+        if (usdEl) usdEl.textContent = `$${q.usd.toLocaleString()} USD`;
+        if (pkrEl) pkrEl.textContent = `(~ PKR ${q.pkr.toLocaleString()})`;
+    };
+
+    window.dispatchQuoteToWhatsApp = function () {
+        const q = computeQuote();
+        const addonsText = q.selectedAddons.length ? q.selectedAddons.join(", ") : "None";
+        openWhatsApp(`Hello Waleed Rajpoot, Quote Estimate:\n- Base: ${q.base.label}\n- Add-ons: ${addonsText}\n- Total: $${q.usd} USD (~ PKR ${q.pkr.toLocaleString()})`);
+    };
+
+    /* =========================================================
+       FORMS
+       ========================================================= */
+    window.handleFormDispatch = function (event) {
+        event.preventDefault();
+        const name = sanitizeText(document.getElementById("c-name")?.value, 100);
+        const contact = sanitizeText(document.getElementById("c-contact")?.value, 120);
+        const service = sanitizeText(document.getElementById("c-service")?.value, 120);
+        const message = sanitizeText(document.getElementById("c-message")?.value, 900);
+        if (!name || !contact || !message) return;
+        openWhatsApp(`New Project Inquiry:\n- Name: ${name}\n- Contact: ${contact}\n- Service: ${service}\n- Details: ${message}`);
+    };
+
+    window.handleReferralDispatch = function (event) {
+        event.preventDefault();
+        if (!document.getElementById("r-terms")?.checked) return;
+        const refName = sanitizeText(document.getElementById("r-name")?.value, 100);
+        const refContact = sanitizeText(document.getElementById("r-contact")?.value, 120);
+        const clientName = sanitizeText(document.getElementById("r-client")?.value, 120);
+        const need = sanitizeText(document.getElementById("r-need")?.value, 100);
+        const notes = sanitizeText(document.getElementById("r-notes")?.value, 450);
+        if (!refName || !refContact || !clientName) return;
+        openWhatsApp(`Client Referral Intro (15% One-Time First-Project Rule):\n- Referrer: ${refName}\n- Referrer Contact: ${refContact}\n- Client/Business: ${clientName}\n- Need: ${need}\n- Notes: ${notes || "N/A"}`);
+    };
+
+    /* =========================================================
+       LIGHTBOX
+       ========================================================= */
+    window.openLightbox = function (src, caption) {
+        const lb = document.getElementById("lightbox-modal");
+        const img = document.getElementById("lightbox-img");
+        const cap = document.getElementById("lightbox-caption");
+        const wa = document.getElementById("lightbox-wa");
+        if (img) { img.src = src; img.alt = caption || "Design Preview"; }
+        if (cap) cap.textContent = caption || "Design Preview";
+        if (wa) wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Waleed Rajpoot, I like this design style (${sanitizeText(caption, 80)}) and want something similar.`)}`;
+        if (lb) lb.classList.add("active");
+    };
+
+    window.closeLightbox = function () {
+        document.getElementById("lightbox-modal")?.classList.remove("active");
+    };
+
+    /* =========================================================
+       SYSTEMS RENDER
+       ========================================================= */
+    function renderSystems() {
+        const grid = document.getElementById("systems-grid");
+        const pills = document.querySelectorAll("#system-pills .pill");
+        const queryInput = document.getElementById("system-query");
+        if (!grid) return;
+
+        let activeCat = "all";
+
+        function draw() {
+            const q = sanitizeText(queryInput?.value || "", 80).toLowerCase();
+            const filtered = SYSTEMS.filter((item) => {
+                const catMatch = activeCat === "all" || item.cat === activeCat;
+                const textMatch = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tags.some((t) => t.toLowerCase().includes(q));
+                return catMatch && textMatch;
+            });
+
+            const frag = document.createDocumentFragment();
+            if (!filtered.length) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                empty.textContent = "No matching projects found.";
+                frag.appendChild(empty);
+                grid.replaceChildren(frag);
+                return;
+            }
+
+            filtered.forEach((sys) => {
+                const card = document.createElement("article");
+                card.className = "system-card";
+
+                const head = document.createElement("div");
+                head.className = "sys-header";
+                const cat = document.createElement("span");
+                cat.className = "sys-cat";
+                cat.textContent = sys.featured ? `${sys.cat} • #1` : sys.cat;
+                const live = document.createElement("span");
+                live.className = "sys-live";
+                live.textContent = "LIVE";
+                head.append(cat, live);
+
+                const h3 = document.createElement("h3");
+                h3.textContent = sys.title;
+                const p = document.createElement("p");
+                p.textContent = sys.desc;
+
+                const tagBox = document.createElement("div");
+                tagBox.className = "tag-box";
+                sys.tags.forEach((t) => {
+                    const span = document.createElement("span");
+                    span.className = "tech-tag";
+                    span.textContent = t;
+                    tagBox.appendChild(span);
+                });
+
+                const actions = document.createElement("div");
+                actions.className = "card-actions card-actions-3";
+
+                const previewBtn = document.createElement("button");
+                previewBtn.className = "btn btn-sm btn-primary";
+                previewBtn.textContent = "Preview";
+                previewBtn.addEventListener("click", () => window.openSandbox && window.openSandbox(sys.url, sys.title));
+
+                const openLink = document.createElement("a");
+                openLink.className = "btn btn-sm btn-secondary";
+                openLink.href = sys.url;
+                openLink.target = "_blank";
+                openLink.rel = "noopener noreferrer";
+                openLink.textContent = "Open";
+
+                const likeBtn = document.createElement("button");
+                likeBtn.type = "button";
+                bindLikeButton(likeBtn, sys.id, sys.baseLikes);
+
+                actions.append(previewBtn, openLink, likeBtn);
+                card.append(head, h3, p, tagBox, actions);
+                frag.appendChild(card);
+            });
+
+            grid.replaceChildren(frag);
+        }
+
+        pills.forEach((pill) => {
+            pill.addEventListener("click", () => {
+                pills.forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                activeCat = pill.getAttribute("data-cat") || "all";
+                draw();
+            });
+        });
+
+        if (queryInput) queryInput.addEventListener("input", draw);
+        draw();
+    }
+
+    /* =========================================================
+       GALLERY — Lazy Load + Skeleton + Load More
+       ========================================================= */
+    const GALLERY_PAGE_SIZE = 12;
+
+    function renderGallery() {
+        const grid = document.getElementById("gallery-grid");
+        const tabs = document.querySelectorAll("#gallery-tabs .g-tab");
+        const statusEl = document.getElementById("gallery-status");
+        const loadMoreBtn = document.getElementById("gallery-load-more");
+        if (!grid) return;
+
+        let activeFilter = "all";
+        let visibleCount = GALLERY_PAGE_SIZE;
+        let observer = null;
+
+        function getFiltered() {
+            return GALLERY.filter((g) => activeFilter === "all" || g.group === activeFilter);
+        }
+
+        function createCard(item) {
+            const card = document.createElement("article");
+            card.className = "gallery-card";
+            card.dataset.src = item.src;
+            card.dataset.caption = `${item.title} — ${item.label}`;
+
+            const skeleton = document.createElement("div");
+            skeleton.className = "gallery-skeleton";
+
+            const info = document.createElement("div");
+            info.className = "gallery-info";
+            const span = document.createElement("span");
+            span.textContent = item.label;
+            const h4 = document.createElement("h4");
+            h4.textContent = item.title;
+            info.append(span, h4);
+
+            card.append(skeleton, info);
+            card.addEventListener("click", () => {
+                if (card.dataset.loaded === "true") {
+                    window.openLightbox(item.src, `${item.title} — ${item.label}`);
+                }
+            });
+            return card;
+        }
+
+        function loadCardImage(card) {
+            if (card.dataset.loaded === "loading" || card.dataset.loaded === "true") return;
+            card.dataset.loaded = "loading";
+
+            const img = new Image();
+            img.className = "gallery-thumb";
+            img.alt = card.dataset.caption;
+            img.decoding = "async";
+
+            img.onload = () => {
+                const skel = card.querySelector(".gallery-skeleton");
+                if (skel) skel.replaceWith(img);
+                else card.prepend(img);
+                card.dataset.loaded = "true";
+            };
+
+            img.onerror = () => {
+                const skel = card.querySelector(".gallery-skeleton");
+                const placeholder = document.createElement("div");
+                placeholder.className = "gallery-placeholder";
+                placeholder.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span>Preview Unavailable</span>
+                `;
+                if (skel) skel.replaceWith(placeholder);
+                card.dataset.loaded = "error";
+            };
+
+            img.src = card.dataset.src;
+        }
+
+        function setupObserver() {
+            if (observer) observer.disconnect();
+
+            if (!("IntersectionObserver" in window)) {
+                grid.querySelectorAll(".gallery-card").forEach(loadCardImage);
+                return;
+            }
+
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        loadCardImage(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: "150px 0px", threshold: 0.01 });
+
+            grid.querySelectorAll(".gallery-card").forEach((card) => observer.observe(card));
+        }
+
+        function draw() {
+            const filtered = getFiltered();
+            const toShow = filtered.slice(0, visibleCount);
+
+            grid.innerHTML = "";
+            const frag = document.createDocumentFragment();
+            toShow.forEach((item) => frag.appendChild(createCard(item)));
+            grid.appendChild(frag);
+
+            setupObserver();
+
+            if (statusEl) {
+                statusEl.textContent = `Showing ${toShow.length} of ${filtered.length} designs`;
+            }
+            if (loadMoreBtn) {
+                loadMoreBtn.style.display = visibleCount >= filtered.length ? "none" : "inline-flex";
+            }
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                tabs.forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                activeFilter = tab.getAttribute("data-filter") || "all";
+                visibleCount = GALLERY_PAGE_SIZE;
+                draw();
+            });
+        });
+
+        loadMoreBtn?.addEventListener("click", () => {
+            visibleCount += GALLERY_PAGE_SIZE;
+            draw();
+        });
+
+        draw();
+    }
+
+    /* =========================================================
+       SANDBOX MODAL
+       ========================================================= */
+    function initSandbox() {
+        const modal = document.getElementById("sandbox-modal");
+        const backdrop = document.getElementById("sandbox-backdrop");
+        const closeBtn = document.getElementById("sb-close");
+        const reloadBtn = document.getElementById("sb-reload");
+        const maxBtn = document.getElementById("sb-max");
+        const shell = document.getElementById("sandbox-shell");
+        const viewport = document.getElementById("sb-viewport");
+        const frame = document.getElementById("sb-frame");
+        const urlEl = document.getElementById("sb-url");
+        const extEl = document.getElementById("sb-ext");
+
+        function closeModal() {
+            if (modal) {
+                modal.classList.remove("active");
+                modal.setAttribute("aria-hidden", "true");
+            }
+            if (frame) frame.src = "";
+        }
+
+        if (backdrop) backdrop.addEventListener("click", closeModal);
+        if (closeBtn) closeBtn.addEventListener("click", closeModal);
+        if (reloadBtn) reloadBtn.addEventListener("click", () => { if (frame && frame.src) frame.src = frame.src; });
+        if (maxBtn && shell) maxBtn.addEventListener("click", () => shell.classList.toggle("fullscreen"));
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeModal();
+                window.closeLightbox();
+            }
+        });
+
+        document.querySelectorAll(".sb-dev-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".sb-dev-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const dev = btn.getAttribute("data-dev") || "desktop";
+                if (viewport) viewport.className = `sandbox-viewport ${dev}`;
+            });
+        });
+
+        window.openSandbox = function (url, title) {
+            if (!url || !/^https?:\/\//i.test(url)) return;
+            if (frame) frame.src = url;
+            if (urlEl) urlEl.textContent = title || url;
+            if (extEl) extEl.href = url;
+            if (modal) {
+                modal.classList.add("active");
+                modal.setAttribute("aria-hidden", "false");
+            }
+        };
+    }
+
+    /* =========================================================
+       INIT
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+        window.updateLiveQuote();
+        renderSystems();
+        renderGallery();
+        initSandbox();
+    });
+})();

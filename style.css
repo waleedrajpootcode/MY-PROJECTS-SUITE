@@ -698,3 +698,197 @@ input, select, textarea { font-size: 16px !important; }
     .curr-usd { font-size: 28px; }
     .floating-whatsapp { bottom: 18px; right: 14px; width: 48px; height: 48px; font-size: 24px; }
 }
+
+/* Process, Referral & FAQ */
+.process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.process-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 14px; padding: 22px; min-width: 0;
+}
+.step-num {
+    display: inline-block; font-size: 11px; font-weight: 900;
+    color: var(--primary-cyan); letter-spacing: 1px; margin-bottom: 8px;
+}
+.process-card h3 { font-size: 17px; margin-bottom: 6px; }
+.process-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+.referral-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
+.referral-rules-card, .referral-form-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 16px; padding: 26px; min-width: 0;
+}
+.referral-rules-card h3, .referral-form-card h3 { font-size: 19px; margin-bottom: 12px; }
+.referral-note { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+.referral-example {
+    margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+    background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);
+    font-size: 13px; color: #fff;
+}
+.referral-consent { margin-bottom: 16px; line-height: 1.45; }
+
+.faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 12px; padding: 16px 20px;
+}
+.faq-item summary { cursor: pointer; font-weight: 700; font-size: 15px; color: #fff; list-style: none; }
+.faq-item p { margin-top: 10px; font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+@media (max-width: 960px) {
+    .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .referral-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+    .process-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keyboard focus & safe wrapping guards */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--primary-cyan);
+    outline-offset: 2px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+/* =========================================================
+   ENHANCEMENTS — Gallery Lazy Load, Skeleton, Focus, Like Button
+   ========================================================= */
+
+/* --- Gallery Skeleton --- */
+.gallery-skeleton {
+    width: 100%;
+    height: 185px;
+    background: linear-gradient(90deg, #0C101C 25%, #13192B 50%, #0C101C 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.4s ease-in-out infinite;
+    border-radius: 12px 12px 0 0;
+    display: block;
+}
+
+@keyframes skeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* --- Gallery Thumb (fade-in on load) --- */
+.gallery-thumb {
+    opacity: 0;
+    transform: scale(0.98);
+    animation: galleryFadeIn 0.35s ease forwards;
+}
+
+@keyframes galleryFadeIn {
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Gallery Placeholder (broken image fallback) --- */
+.gallery-placeholder {
+    width: 100%;
+    height: 185px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0C101C, #13192B);
+    color: var(--text-dim);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px 12px 0 0;
+    letter-spacing: 0.4px;
+}
+
+.gallery-placeholder svg {
+    width: 34px;
+    height: 34px;
+    opacity: 0.45;
+    stroke: var(--text-dim);
+}
+
+/* --- Gallery Status + Load More --- */
+.gallery-status {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 22px;
+    letter-spacing: 0.3px;
+}
+
+.gallery-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.gallery-more-wrap .btn {
+    min-width: 220px;
+}
+
+/* --- Like Button --- */
+.btn-like {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.btn-like:hover {
+    border-color: #EF4444;
+    color: #EF4444;
+    transform: translateY(-1px);
+}
+
+.btn-like.liked {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #EF4444;
+    color: #EF4444;
+}
+
+.btn-like.liked:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* --- Focus Visible (Accessibility) --- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--primary-cyan);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* --- Noscript Banner --- */
+.noscript-banner {
+    background: linear-gradient(135deg, #8B5CF6, #4F46E5);
+    color: #fff;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    letter-spacing: 0.3px;
+}
+
+.noscript-banner i {
+    margin-right: 8px;
+}
+
+/* --- Gallery Load More Button (mobile) --- */
+@media (max-width: 680px) {
+    .gallery-more-wrap .btn {
+        width: 100%;
+        min-width: 0;
+    }
+}

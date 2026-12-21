@@ -1,0 +1,27 @@
+{
+  "name": "Waleed Rajpoot Digital Studio",
+  "short_name": "WR Studio",
+  "description": "Full-Stack Software Developer — 13 live projects, 44 design blueprints, SaaS, e-commerce, ERP & AI demos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05070E",
+  "theme_color": "#05070E",
+  "lang": "en",
+  "categories": ["business", "developer", "portfolio"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseMetrics — Analytics Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-chart-line"></i></div>
+      <span>PulseMetrics</span>
+    </div>
+    <nav class="side-nav">
+      <a href="#" class="nav-item active"><i class="fas fa-gauge"></i><span>Overview</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-chart-pie"></i><span>Analytics</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-users"></i><span>Customers</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-box"></i><span>Products</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-credit-card"></i><span>Billing</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-bullhorn"></i><span>Marketing</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="side-footer">
+      <div class="user-card">
+        <img src="https://picsum.photos/seed/pulse-user/100/100" alt="User">
+        <div>
+          <strong>Waleed Rajpoot</strong>
+          <span>Admin</span>
+        </div>
+        <i class="fas fa-ellipsis-vertical"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h1>Overview</h1>
+        <p>Welcome back, here's what's happening today.</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search...">
+        </div>
+        <button class="icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
+        <button class="icon-btn"><i class="fas fa-circle-question"></i></button>
+        <button class="btn-primary-sm"><i class="fas fa-plus"></i> New Report</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Total Revenue</span>
+          <div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+        </div>
+        <div class="stat-value">$84,254</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 12.5% <span>vs last month</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Active Users</span>
+          <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+        </div>
+        <div class="stat-value">12,847</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 8.2% <span>vs last month</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Conversion Rate</span>
+          <div class="stat-icon purple"><i class="fas fa-percent"></i></div>
+        </div>
+        <div class="stat-value">3.24%</div>
+        <div class="stat-change down"><i class="fas fa-arrow-down"></i> 1.1% <span>vs last month</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Avg. Order Value</span>
+          <div class="stat-icon orange"><i class="fas fa-cart-shopping"></i></div>
+        </div>
+        <div class="stat-value">$142.80</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 4.3% <span>vs last month</span></div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-row">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Revenue Over Time</h3>
+            <p>Monthly performance for the last 12 months</p>
+          </div>
+          <div class="chart-tabs">
+            <button class="tab active" data-range="12">12M</button>
+            <button class="tab" data-range="6">6M</button>
+            <button class="tab" data-range="3">3M</button>
+          </div>
+        </div>
+        <canvas id="lineChart" height="260"></canvas>
+      </div>
+
+      <div class="card chart-card small">
+        <div class="card-head">
+          <div>
+            <h3>Traffic Sources</h3>
+            <p>Where your visitors come from</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="donutChart" width="220" height="220"></canvas>
+          <div class="donut-center">
+            <strong id="donutTotal">100%</strong>
+            <span>Total</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div><span class="dot green"></span>Organic <strong>42%</strong></div>
+          <div><span class="dot blue"></span>Social <strong>28%</strong></div>
+          <div><span class="dot purple"></span>Direct <strong>18%</strong></div>
+          <div><span class="dot orange"></span>Referral <strong>12%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bar + Table Row -->
+    <section class="charts-row">
+      <div class="card chart-card small">
+        <div class="card-head">
+          <div>
+            <h3>Weekly Sales</h3>
+            <p>Units sold per day</p>
+          </div>
+        </div>
+        <canvas id="barChart" height="240"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Recent Orders</h3>
+            <p>Latest transactions from your store</p>
+          </div>
+          <button class="btn-link">View all →</button>
+        </div>
+        <div class="table-wrap">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity -->
+    <section class="card activity-card">
+      <div class="card-head">
+        <div>
+          <h3>Recent Activity</h3>
+          <p>What's happening across your store</p>
+        </div>
+      </div>
+      <div class="activity-list" id="activityList"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script src="site-footer.js"></script>
+</body>
+</html>

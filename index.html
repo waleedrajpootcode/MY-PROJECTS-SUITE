@@ -7,11 +7,57 @@
     <meta name="theme-color" content="#05070E">
     <title>Waleed Rajpoot | Software Development &amp; Digital Solutions Studio</title>
 
-    <!-- Font Awesome 6.5 -->
+        <!-- Font Awesome 6.5 -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="canonical" href="https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/">
+    <meta property="og:title" content="Waleed Rajpoot | Full-Stack Software Developer &amp; Systems Architect">
+    <meta property="og:description" content="Web development, bug fixes, e-commerce stores, business software, SaaS MVPs, AI tools, 3-month care plans, and a 15% one-time client referral program.">
+    <meta property="og:image" content="https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/waleed.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Waleed Rajpoot | Digital Solutions Studio">
+    <meta name="twitter:description" content="Clear PKR &amp; USD pricing, live sandbox demos, monthly care plans, and one-time 15% referral commission on first paid client.">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Waleed Rajpoot Digital Studio",
+      "url": "https://waleedrajpootcode.github.io/MY-PROJECTS-SUITE/",
+      "telephone": "+92-309-4686025",
+      "email": "waleedrajpoot0096w@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Waleed Rajpoot",
+        "jobTitle": "Full-Stack Software Developer & Systems Architect",
+        "sameAs": [
+          "https://github.com/waleedrajpootcode",
+          "https://www.linkedin.com/in/waleedrajpootcode/",
+          "https://waleedrajpootcode.github.io/living-digital-universe/"
+        ]
+      },
+      "areaServed": ["PK", "Worldwide"],
+      "priceRange": "PKR 4,000 - PKR 200,000 / $15 - $1,200"
+    }
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <noscript>
+        <div class="noscript-banner">
+            <i class="fa-solid fa-triangle-exclamation"></i> Please enable JavaScript to view live demos, gallery, and interactive features.
+        </div>
+    </noscript>
 
     <!-- Ambient Background Glows -->
     <div class="mesh-orb orb-primary"></div>
@@ -55,6 +101,7 @@
                 <a href="#pricing"><i class="fa-solid fa-tags"></i> Pricing</a>
                 <a href="#care"><i class="fa-solid fa-shield-heart"></i> Monthly Care</a>
                 <a href="#skills"><i class="fa-solid fa-microchip"></i> Skills</a>
+                <a href="#referral"><i class="fa-solid fa-handshake"></i> Earn 15%</a>
             </nav>
 
             <div class="nav-actions">
@@ -295,6 +342,12 @@
                 </div>
 
                 <div class="gallery-grid" id="gallery-grid"></div>
+                <div class="gallery-status" id="gallery-status"></div>
+                <div class="gallery-more-wrap">
+                    <button class="btn btn-secondary btn-lg" id="gallery-load-more">
+                        <i class="fa-solid fa-plus"></i> Load More Designs
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -632,7 +685,7 @@
                 <div class="about-grid">
                     <div class="about-visual">
                         <div class="photo-frame">
-                            <img src="waleed.jpg" alt="Waleed Rajpoot" class="founder-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80';">
+                            <img src="waleed.jpg" alt="Waleed Rajpoot — Founder & Lead Architect" class="founder-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 440%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%2300F0FF%22/><stop offset=%221%22 stop-color=%22%238B5CF6%22/></linearGradient></defs><rect width=%22400%22 height=%22440%22 fill=%22%230C101C%22/><circle cx=%22200%22 cy=%22190%22 r=%2270%22 fill=%22url(%23g)%22/><text x=%22200%22 y=%22203%22 fill=%22%2305070E%22 font-family=%22Arial,sans-serif%22 font-size=%2236%22 font-weight=%22bold%22 text-anchor=%22middle%22>WR</text><text x=%22200%22 y=%22300%22 fill=%22%2300F0FF%22 font-family=%22Arial,sans-serif%22 font-size=%2222%22 font-weight=%22bold%22 text-anchor=%22middle%22>Waleed Rajpoot</text><text x=%22200%22 y=%22330%22 fill=%22%2394A3B8%22 font-family=%22Arial,sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>Founder &amp; Lead Architect</text></svg>';">
                             <div class="photo-badge">
                                 <i class="fa-solid fa-code"></i> Waleed Rajpoot &bull; Founder &amp; Lead Architect
                             </div>
@@ -677,6 +730,135 @@
             </div>
         </section>
 
+
+        <!-- SECTION 9B: HOW WE WORK (4 STEPS) -->
+        <section class="section-padding" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">CLEAR PROCESS</span>
+                    <h2>How We Work From Brief to Launch</h2>
+                    <p>Direct communication, transparent scope, and client-owned domains &amp; hosting.</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-card">
+                        <span class="step-num">01</span>
+                        <h3>Short Brief</h3>
+                        <p>Share the bug, goal, or referral intro on WhatsApp. No bloated discovery calls.</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="step-num">02</span>
+                        <h3>Fixed Scope &amp; Quote</h3>
+                        <p>Clear PKR/USD pricing and deliverables before any work starts.</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="step-num">03</span>
+                        <h3>Build &amp; Preview</h3>
+                        <p>Clean code tested across mobile, tablet, laptop, and desktop viewports.</p>
+                    </div>
+                    <div class="process-card">
+                        <span class="step-num">04</span>
+                        <h3>Handover &amp; Care</h3>
+                        <p>Domain/hosting under your name plus optional 3-month testing &amp; care plan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9C: OPEN CLIENT REFERRAL PROGRAM (15% ONE-TIME PER CLIENT) -->
+        <section class="section-padding systems-bg" id="referral">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">OPEN REFERRAL PROGRAM &bull; INCLUDING LINKEDIN</span>
+                    <h2>Earn 15% — Refer a Client</h2>
+                    <p>Friends, LinkedIn connections, designers, marketers, shop owners, or anyone else can introduce a genuine software client. <strong>One-time 15% commission on the first paid project</strong> — no coding, no price negotiation, and we handle the client directly.</p>
+                </div>
+
+                <div class="referral-layout">
+                    <div class="referral-rules-card">
+                        <h3>Clear Program Terms (Dispute-Free)</h3>
+                        <ul class="service-points">
+                            <li><i class="fa-solid fa-check"></i> <strong>One-Time Per Client:</strong> 15% applies strictly to the referred client&rsquo;s first paid project (no recurring/forever cut).</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Paid After Settlement:</strong> Commission is calculated only on cleared, non-refundable received payments.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Direct Client Handling:</strong> Waleed handles pricing, scope, contracts, build, and support. No discounting by referrers.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>No Referral Cap:</strong> Refer as many distinct businesses as you like.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Anti-Fraud Check:</strong> Self-referrals, fake leads, and chargebacks/refunds are ineligible.</li>
+                        </ul>
+                        <div class="referral-example">
+                            <strong>Example:</strong> Client pays PKR 100,000 &rarr; Referrer earns PKR 15,000 (one-time) after payment clears.
+                        </div>
+                    </div>
+
+                    <div class="referral-form-card">
+                        <h3>Submit a Client Introduction</h3>
+                        <p class="referral-note">Opens a pre-filled, sanitized WhatsApp brief directly to Waleed Rajpoot.</p>
+                        <form id="referralForm" onsubmit="handleReferralDispatch(event)">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="r-name">Your Name (or LinkedIn) *</label>
+                                    <input type="text" id="r-name" maxlength="100" placeholder="e.g. Usman Tariq / linkedin.com/in/..." required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="r-contact">Your WhatsApp / Email *</label>
+                                    <input type="text" id="r-contact" maxlength="120" placeholder="e.g. 0300 1234567" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="r-client">Client / Business Name *</label>
+                                    <input type="text" id="r-client" maxlength="120" placeholder="e.g. Al-Noor Clinic" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="r-need">What They Need *</label>
+                                    <select id="r-need">
+                                        <option value="Website / Landing Page">Website / Landing Page</option>
+                                        <option value="E-Commerce Store">E-Commerce Store</option>
+                                        <option value="Business Software / SaaS MVP">Business Software / SaaS MVP</option>
+                                        <option value="AI Chatbot / Automation">AI Chatbot / Automation</option>
+                                        <option value="Bug Fix / Speed Rescue">Bug Fix / Speed Rescue</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="r-notes">Intro Context (No Price Commitments)</label>
+                                <textarea id="r-notes" rows="3" maxlength="500" placeholder="How you know them and best time for intro..."></textarea>
+                            </div>
+                            <label class="addon-chip referral-consent">
+                                <input type="checkbox" id="r-terms" required>
+                                <span>I agree to the one-time 15% first-project rule, cleared-payment payout, and no price negotiation.</span>
+                            </label>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fa-brands fa-whatsapp"></i> Send Referral Intro on WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9D: FAQ -->
+        <section class="section-padding" id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">COMMON QUESTIONS</span>
+                    <h2>Quick Answers</h2>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Who owns the domain name and hosting?</summary>
+                        <p>You do. We recommend registering custom domains and hosting directly under the client&rsquo;s own name and account.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How does the 15% referral commission work for friends or LinkedIn connections?</summary>
+                        <p>You introduce a genuine client; Waleed handles scope, pricing, and delivery. Once the client&rsquo;s first project payment is received and non-refundable, a one-time 15% commission applies to that client.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is the minimum term for the Monthly Website Care Plan?</summary>
+                        <p>Minimum 3 months, covering regular testing rounds (4&ndash;5 per month depending on tier) and minor bug/layout fixes.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
         <!-- SECTION 10: CONTACT -->
         <section class="section-padding contact-stage" id="contact">
             <div class="container">
@@ -716,11 +898,11 @@
                             <div class="form-row">
                                 <div class="form-field">
                                     <label for="c-name">Your Name *</label>
-                                    <input type="text" id="c-name" placeholder="e.g. Ali Khan" required>
+                                    <input type="text" id="c-name" maxlength="100" placeholder="e.g. Ali Khan" required>
                                 </div>
                                 <div class="form-field">
                                     <label for="c-contact">Your WhatsApp or Email *</label>
-                                    <input type="text" id="c-contact" placeholder="e.g. 0300 1234567" required>
+                                    <input type="text" id="c-contact" maxlength="120" placeholder="e.g. 0300 1234567" required>
                                 </div>
                             </div>
 
@@ -743,7 +925,7 @@
 
                             <div class="form-field">
                                 <label for="c-message">Describe your problem or idea *</label>
-                                <textarea id="c-message" rows="4" placeholder="Tell us briefly what is broken or what you want to build..." required></textarea>
+                                <textarea id="c-message" rows="4" maxlength="1000" placeholder="Tell us briefly what is broken or what you want to build..." required></textarea>
                             </div>
 
                             <button type="submit" class="btn btn-primary btn-block">
@@ -758,7 +940,7 @@
     </main>
 
     <!-- MULTI-DEVICE PREVIEW SANDBOX MODAL -->
-    <div class="sandbox-modal" id="sandbox-modal" aria-hidden="true">
+        <div class="sandbox-modal" id="sandbox-modal" aria-hidden="true" role="dialog" aria-modal="true">
         <div class="sandbox-backdrop" id="sandbox-backdrop"></div>
         <div class="sandbox-shell" id="sandbox-shell">
             <div class="sandbox-chrome">
@@ -785,7 +967,7 @@
     </div>
 
     <!-- GALLERY LIGHTBOX MODAL -->
-    <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
+    <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()" role="dialog" aria-modal="true">
         <div class="lightbox-content" onclick="event.stopPropagation()">
             <img id="lightbox-img" src="" alt="Design Preview">
             <div class="lightbox-bar">
@@ -832,6 +1014,7 @@
                     <li><a href="#pricing">Pricing (PKR &amp; USD)</a></li>
                     <li><a href="#care">Monthly Care Plan</a></li>
                     <li><a href="#skills">Skills &amp; Stack</a></li>
+                    <li><a href="#referral">Earn 15% Referral</a></li>
                 </ul>
             </div>
 

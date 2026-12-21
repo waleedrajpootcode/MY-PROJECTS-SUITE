@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeThread — Modern Fashion Store</title>
+<meta name="description" content="Premium fashion, curated for the modern wardrobe.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">Luxe<span>Thread</span></a>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">New Collection · 2025</span>
+    <h1>Crafted for the<br><em>modern wardrobe.</em></h1>
+    <p>Premium fabrics, timeless silhouettes, and sustainable craftsmanship — delivered to your door.</p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn btn-primary">Shop Now</a>
+      <a href="#about" class="btn btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>12k+</strong><span>Happy Customers</span></div>
+      <div><strong>340+</strong><span>Curated Pieces</span></div>
+      <div><strong>4.9★</strong><span>Average Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://picsum.photos/seed/luxethread-hero/900/1100" alt="Fashion model">
+  </div>
+</section>
+
+<section class="categories container" id="categories">
+  <div class="section-head">
+    <h2>Shop by Category</h2>
+    <p>Find your next favorite piece.</p>
+  </div>
+  <div class="category-grid">
+    <a href="#shop" class="category-card" data-filter="women" style="background-image:url('https://picsum.photos/seed/cat-women/600/700')">
+      <div><h3>Women</h3><span>Shop now →</span></div>
+    </a>
+    <a href="#shop" class="category-card" data-filter="men" style="background-image:url('https://picsum.photos/seed/cat-men/600/700')">
+      <div><h3>Men</h3><span>Shop now →</span></div>
+    </a>
+    <a href="#shop" class="category-card" data-filter="accessories" style="background-image:url('https://picsum.photos/seed/cat-acc/600/700')">
+      <div><h3>Accessories</h3><span>Shop now →</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="shop container" id="shop">
+  <div class="section-head">
+    <h2>Featured Products</h2>
+    <p>Hand-picked styles, freshly updated.</p>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="women">Women</button>
+    <button class="filter-btn" data-filter="men">Men</button>
+    <button class="filter-btn" data-filter="accessories">Accessories</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="features container">
+  <div class="feature">
+    <i class="fas fa-truck-fast"></i>
+    <h3>Free Shipping</h3>
+    <p>On all orders over $150</p>
+  </div>
+  <div class="feature">
+    <i class="fas fa-rotate-left"></i>
+    <h3>30-Day Returns</h3>
+    <p>Easy, no-questions returns</p>
+  </div>
+  <div class="feature">
+    <i class="fas fa-lock"></i>
+    <h3>Secure Checkout</h3>
+    <p>256-bit SSL encryption</p>
+  </div>
+  <div class="feature">
+    <i class="fas fa-headset"></i>
+    <h3>24/7 Support</h3>
+    <p>Real humans, real fast</p>
+  </div>
+</section>
+
+<section class="about container" id="about">
+  <div class="about-image">
+    <img src="https://picsum.photos/seed/about-luxe/700/800" alt="Atelier">
+  </div>
+  <div class="about-content">
+    <span class="hero-tag">Our Story</span>
+    <h2>Fashion that cares about the planet.</h2>
+    <p>LuxeThread began with a simple idea — that great style shouldn't come at the expense of the environment. Every piece is crafted from responsibly sourced fabrics, in small batches, by artisans who care.</p>
+    <p>We believe in quality over quantity, timeless over trendy, and a wardrobe that lasts decades, not seasons.</p>
+    <a href="#shop" class="btn btn-primary">Explore Collection</a>
+  </div>
+</section>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Bag</h3>
+    <button id="closeCart" aria-label="Close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="btn btn-primary checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="productModal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">Luxe<span>Thread</span></a>
+      <p>Premium fashion, crafted responsibly.</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+      </div>
+    </div>
+    <div><h4>Shop</h4><a href="#">Women</a><a href="#">Men</a><a href="#">Accessories</a><a href="#">New Arrivals</a></div>
+    <div><h4>Support</h4><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQ</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Sustainability</a></div>
+  </div>
+  <div class="container copyright">© 2025 LuxeThread. All rights reserved.</div>
+</footer>
+
+<script src="script.js"></script>
+<script src="site-footer.js"></script>
+</body>
+</html>
