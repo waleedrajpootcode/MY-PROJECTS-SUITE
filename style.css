@@ -661,7 +661,7 @@ input, select, textarea { font-size: 16px !important; }
 }
 
 @media (max-width: 960px) {
-    .nav-menu, .hide-mobile { display: none; }
+    .hide-mobile { display: none; }
     .about-grid, .contact-terminal, .footer-content { grid-template-columns: 1fr; gap: 30px; }
     .metrics-hud { grid-template-columns: repeat(2, 1fr); }
     .form-row { grid-template-columns: 1fr; }
@@ -890,5 +890,168 @@ summary:focus-visible {
     .gallery-more-wrap .btn {
         width: 100%;
         min-width: 0;
+    }
+}
+/* =========================================================
+   MOBILE NAVIGATION + GALLERY PAGINATION
+   ========================================================= */
+
+/* --- Hamburger Toggle Button --- */
+.nav-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: #fff;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+}
+
+/* --- Mobile Nav (slide-in from right) --- */
+@media (max-width: 960px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 7, 14, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 88px 24px 32px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        z-index: 99;
+        transform: translateX(100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        overflow-y: auto;
+        display: flex;
+        margin: 0;
+        width: auto;
+        height: auto;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-menu.open {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .nav-menu a {
+        padding: 16px 8px;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 15px;
+        font-weight: 700;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 14px;
+        color: var(--text-white);
+        letter-spacing: 0.2px;
+    }
+
+    .nav-menu a:last-child {
+        border-bottom: none;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+        color: var(--primary-cyan);
+        padding-left: 14px;
+    }
+
+    .nav-menu a i {
+        color: var(--primary-cyan);
+        width: 22px;
+        text-align: center;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+}
+
+/* --- Gallery Pagination --- */
+.gallery-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.page-btn:hover:not(:disabled) {
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+    transform: translateY(-2px);
+}
+
+.page-btn.active {
+    background: linear-gradient(135deg, var(--primary-cyan), #00A6FF);
+    border-color: var(--primary-cyan);
+    color: #000;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+    cursor: default;
+}
+
+.page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.page-btn:focus-visible {
+    outline: 2px solid var(--primary-cyan);
+    outline-offset: 2px;
+}
+
+/* Mobile pagination sizing */
+@media (max-width: 680px) {
+    .gallery-pagination {
+        gap: 4px;
+    }
+    .page-btn {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 10px;
+        font-size: 12.5px;
+    }
+    .nav-menu {
+        padding: 78px 20px 28px;
+    }
+    .nav-menu a {
+        padding: 15px 6px;
+        font-size: 14.5px;
     }
 }

@@ -371,7 +371,7 @@
     }
 
     /* =========================================================
-       GALLERY — Lazy Load + Skeleton + Load More
+       GALLERY — Lazy Load + Skeleton + Pagination
        ========================================================= */
     const GALLERY_PAGE_SIZE = 12;
 
@@ -379,11 +379,11 @@
         const grid = document.getElementById("gallery-grid");
         const tabs = document.querySelectorAll("#gallery-tabs .g-tab");
         const statusEl = document.getElementById("gallery-status");
-        const loadMoreBtn = document.getElementById("gallery-load-more");
+        const paginationEl = document.getElementById("gallery-pagination");
         if (!grid) return;
 
         let activeFilter = "all";
-        let visibleCount = GALLERY_PAGE_SIZE;
+        let currentPage = 1;
         let observer = null;
 
         function getFiltered() {
@@ -471,9 +471,83 @@
             grid.querySelectorAll(".gallery-card").forEach((card) => observer.observe(card));
         }
 
+        function scrollToGalleryTop() {
+            if (!grid) return;
+            const rect = grid.getBoundingClientRect();
+            const y = rect.top + window.pageYOffset - 90;
+            window.scrollTo({ top: y, behavior: "smooth" });
+        }
+
+        function renderPagination(totalPages) {
+            if (!paginationEl) return;
+            paginationEl.innerHTML = "";
+
+            if (totalPages <= 1) {
+                paginationEl.style.display = "none";
+                return;
+            }
+            paginationEl.style.display = "flex";
+
+            // Prev
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "page-btn";
+            prevBtn.setAttribute("aria-label", "Previous page");
+            prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.addEventListener("click", () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    draw();
+                    scrollToGalleryTop();
+                }
+            });
+            paginationEl.appendChild(prevBtn);
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = i === currentPage ? "page-btn active" : "page-btn";
+                btn.textContent = i;
+                btn.setAttribute("aria-label", `Page ${i}`);
+                if (i === currentPage) btn.setAttribute("aria-current", "page");
+                btn.addEventListener("click", () => {
+                    if (currentPage !== i) {
+                        currentPage = i;
+                        draw();
+                        scrollToGalleryTop();
+                    }
+                });
+                paginationEl.appendChild(btn);
+            }
+
+            // Next
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "page-btn";
+            nextBtn.setAttribute("aria-label", "Next page");
+            nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.addEventListener("click", () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    draw();
+                    scrollToGalleryTop();
+                }
+            });
+            paginationEl.appendChild(nextBtn);
+        }
+
         function draw() {
             const filtered = getFiltered();
-            const toShow = filtered.slice(0, visibleCount);
+            const totalPages = Math.max(1, Math.ceil(filtered.length / GALLERY_PAGE_SIZE));
+
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const start = (currentPage - 1) * GALLERY_PAGE_SIZE;
+            const toShow = filtered.slice(start, start + GALLERY_PAGE_SIZE);
 
             grid.innerHTML = "";
             const frag = document.createDocumentFragment();
@@ -483,11 +557,10 @@
             setupObserver();
 
             if (statusEl) {
-                statusEl.textContent = `Showing ${toShow.length} of ${filtered.length} designs`;
+                statusEl.textContent = `Page ${currentPage} of ${totalPages} · Showing ${toShow.length} of ${filtered.length} designs`;
             }
-            if (loadMoreBtn) {
-                loadMoreBtn.style.display = visibleCount >= filtered.length ? "none" : "inline-flex";
-            }
+
+            renderPagination(totalPages);
         }
 
         tabs.forEach((tab) => {
@@ -495,16 +568,10 @@
                 tabs.forEach((t) => t.classList.remove("active"));
                 tab.classList.add("active");
                 activeFilter = tab.getAttribute("data-filter") || "all";
-                visibleCount = GALLERY_PAGE_SIZE;
+                currentPage = 1;
                 draw();
             });
         });
-
-        loadMoreBtn?.addEventListener("click", () => {
-            visibleCount += GALLERY_PAGE_SIZE;
-            draw();
-        });
-
         draw();
     }
 
@@ -567,10 +634,48 @@
     /* =========================================================
        INIT
        ========================================================= */
+    /* =========================================================
+       MOBILE NAV TOGGLE
+       ========================================================= */
+    function initMobileNav() {
+        const navToggle = document.getElementById("nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+        if (!navToggle || !navMenu) return;
+
+        const closeNav = () => {
+            navMenu.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+            navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            document.body.style.overflow = "";
+        };
+
+        navToggle.addEventListener("click", () => {
+            const isOpen = navMenu.classList.toggle("open");
+            navToggle.setAttribute("aria-expanded", String(isOpen));
+            navToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+            document.body.style.overflow = isOpen ? "hidden" : "";
+        });
+
+        // Close on link click
+        navMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeNav);
+        });
+
+        // Close on Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && navMenu.classList.contains("open")) {
+                closeNav();
+            }
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         window.updateLiveQuote();
         renderSystems();
         renderGallery();
         initSandbox();
+        initMobileNav();
     });
 })();
