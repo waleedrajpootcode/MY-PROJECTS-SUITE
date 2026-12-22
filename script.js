@@ -51,12 +51,9 @@
     });
 
     /* =========================================================
-       LIKES SYSTEM — Global Counter + 5k+ Base + Local Fallback
+       LIKES SYSTEM — localStorage only (base 5k+ floor)
        ========================================================= */
-    const LIKE_STORAGE_KEY = "wr_studio_likes_v3";
-    const LIKE_API_NAMESPACE = "waleedrajpoot-suite";
-    const LIKE_API_BASE = "https://api.counterapi.dev/v1";
-    const LIKE_API_TIMEOUT = 3000;
+    const LIKE_STORAGE_KEY = "wr_studio_likes_v4";
     const MIN_LIKES_FLOOR = 5000;
 
     function loadLikesState() {
@@ -71,52 +68,6 @@
         try { localStorage.setItem(LIKE_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
-    function getLikeState(key) {
-        const st = loadLikesState();
-        const entry = st[key] || {};
-        return {
-            liked: Boolean(entry.liked),
-            cached: typeof entry.cached === "number" ? entry.cached : null
-        };
-    }
-
-    function setLikeState(key, liked, cached) {
-        const st = loadLikesState();
-        st[key] = { liked: Boolean(liked), cached: typeof cached === "number" ? cached : null };
-        saveLikesState(st);
-    }
-
-    async function fetchGlobalLikeCount(key) {
-        try {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), LIKE_API_TIMEOUT);
-            const r = await fetch(`${LIKE_API_BASE}/${LIKE_API_NAMESPACE}/${key}`, {
-                signal: ctrl.signal,
-                cache: "no-store"
-            });
-            clearTimeout(timer);
-            if (!r.ok) return null;
-            const d = await r.json();
-            return typeof d.count === "number" ? d.count : null;
-        } catch (_) { return null; }
-    }
-
-    async function bumpGlobalLikeCount(key, direction) {
-        try {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), LIKE_API_TIMEOUT);
-            const suffix = direction === "down" ? "/down" : "/up";
-            const r = await fetch(`${LIKE_API_BASE}/${LIKE_API_NAMESPACE}/${key}${suffix}`, {
-                signal: ctrl.signal,
-                cache: "no-store"
-            });
-            clearTimeout(timer);
-            if (!r.ok) return null;
-            const d = await r.json();
-            return typeof d.count === "number" ? d.count : null;
-        } catch (_) { return null; }
-    }
-
     function formatCompactLikes(count) {
         const n = Math.max(0, Number(count) || 0);
         if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
@@ -128,6 +79,39 @@
         btn.setAttribute("aria-pressed", String(liked));
         btn.title = `Likes: ${total.toLocaleString()}`;
         btn.textContent = `♥ ${formatCompactLikes(total)}`;
+    }
+
+    function bindLikeButton(btn, key, baseCount) {
+        const base = Math.max(MIN_LIKES_FLOOR, Number(baseCount) || MIN_LIKES_FLOOR);
+
+        function getEntry() {
+            const st = loadLikesState();
+            const e = st[key] || {};
+            return {
+                liked: Boolean(e.liked),
+                delta: Math.max(0, Number(e.delta) || 0)
+            };
+        }
+
+        function sync() {
+            const e = getEntry();
+            renderLikeButton(btn, base + e.delta, e.liked);
+        }
+
+        sync();
+
+        btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const cur = getEntry();
+            const newLiked = !cur.liked;
+            const newDelta = newLiked
+                ? cur.delta + 1
+                : Math.max(0, cur.delta - 1);
+            const st = loadLikesState();
+            st[key] = { liked: newLiked, delta: newDelta };
+            saveLikesState(st);
+            renderLikeButton(btn, base + newDelta, newLiked);
+        });
     }
 
     function bindLikeButton(btn, key, baseCount) {
