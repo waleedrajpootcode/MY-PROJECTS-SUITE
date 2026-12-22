@@ -114,44 +114,6 @@
         });
     }
 
-    function bindLikeButton(btn, key, baseCount) {
-        const base = Math.max(MIN_LIKES_FLOOR, Number(baseCount) || MIN_LIKES_FLOOR);
-        const state = getLikeState(key);
-
-        // Instant render from cache
-        const initialTotal = state.cached != null ? state.cached : base;
-        renderLikeButton(btn, initialTotal, state.liked);
-
-        // Background sync with global API
-        fetchGlobalLikeCount(key).then((globalCount) => {
-            if (globalCount === null) return;
-            const total = base + Math.max(0, globalCount);
-            setLikeState(key, state.liked, total);
-            renderLikeButton(btn, total, state.liked);
-        });
-
-        // Click handler
-        btn.addEventListener("click", async (ev) => {
-            ev.stopPropagation();
-            const cur = getLikeState(key);
-            const wasLiked = cur.liked;
-            const newLiked = !wasLiked;
-            const curTotal = cur.cached != null ? cur.cached : base;
-            const optimisticTotal = Math.max(base, curTotal + (newLiked ? 1 : -1));
-
-            // Optimistic UI
-            renderLikeButton(btn, optimisticTotal, newLiked);
-            setLikeState(key, newLiked, optimisticTotal);
-
-            // Sync with API
-            const apiCount = await bumpGlobalLikeCount(key, newLiked ? "up" : "down");
-            if (apiCount === null) return;
-
-            const finalTotal = base + Math.max(0, apiCount);
-            setLikeState(key, newLiked, finalTotal);
-            renderLikeButton(btn, finalTotal, newLiked);
-        });
-    }
 
     /* =========================================================
        UTILITIES
