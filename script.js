@@ -379,8 +379,26 @@
         const grid = document.getElementById("gallery-grid");
         const tabs = document.querySelectorAll("#gallery-tabs .g-tab");
         const statusEl = document.getElementById("gallery-status");
-        const paginationEl = document.getElementById("gallery-pagination");
+        let paginationEl = document.getElementById("gallery-pagination");
         if (!grid) return;
+
+        // ===== DEFENSIVE: Auto-inject pagination if missing =====
+        if (!paginationEl) {
+            // Remove old Load More button if still present
+            const oldWrap = document.querySelector(".gallery-more-wrap");
+            if (oldWrap) oldWrap.remove();
+            // Create pagination container
+            paginationEl = document.createElement("div");
+            paginationEl.id = "gallery-pagination";
+            paginationEl.className = "gallery-pagination";
+            const statusAnchor = document.getElementById("gallery-status");
+            if (statusAnchor && statusAnchor.parentNode) {
+                statusAnchor.parentNode.insertBefore(paginationEl, statusAnchor.nextSibling);
+            } else {
+                grid.parentNode.insertBefore(paginationEl, grid.nextSibling);
+            }
+        }
+        // =====================================================
 
         let activeFilter = "all";
         let currentPage = 1;
